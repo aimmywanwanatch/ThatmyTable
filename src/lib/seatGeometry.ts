@@ -19,6 +19,9 @@ export const CANVAS_DEFAULT_WIDTH = 1100
 export const CANVAS_DEFAULT_HEIGHT = 720
 export const SEAT_DIAMETER = 34
 
+/** Dotted canvas grid cell size in px (see .canvas-grid in index.css). */
+export const CANVAS_GRID_SIZE = 20
+
 /** Front-of-room board (กระดานหน้าห้อง) drawn above every table. */
 export const FRONT_BOARD_HEIGHT = 54
 export const FRONT_BOARD_GAP = 24
@@ -42,8 +45,11 @@ export function getTableDimensions(
   }
 
   if (shape === 'square') {
-    // Square table: equal width and height, size grows slowly with seat count
-    const size = Math.max(96, Math.min(240, 64 + clamped * 12))
+    // Square table: 4 x 4 grid cells (20px per cell = 80px) for 1 seat,
+    // snapped to the grid and grows with the seat count.
+    const raw = 68 + clamped * 12
+    const snapped = Math.round(raw / CANVAS_GRID_SIZE) * CANVAS_GRID_SIZE
+    const size = Math.max(4 * CANVAS_GRID_SIZE, Math.min(240, snapped))
     const halfDiag = Math.hypot(size / 2 + 32, size / 2 + 32)
     return {
       width: size,
@@ -97,8 +103,8 @@ export function getSeatPositions(
   const offsetLeftRight = dims.width / 2 + 24
 
   if (count === 1) {
-    // Single seat sits behind the table (below it, away from the front board)
-    return [{ seatNumber: 1, x: 0, y: offsetTopBottom }]
+    // Single seat sits above the table, as in the reference layout
+    return [{ seatNumber: 1, x: 0, y: -offsetTopBottom }]
   }
 
   if (count < 6) {
