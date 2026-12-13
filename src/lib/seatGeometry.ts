@@ -37,6 +37,17 @@ export function getTableDimensions(
     }
   }
 
+  if (shape === 'square') {
+    // Square table: equal width and height, size grows slowly with seat count
+    const size = Math.max(96, Math.min(240, 64 + clamped * 12))
+    const halfDiag = Math.hypot(size / 2 + 32, size / 2 + 32)
+    return {
+      width: size,
+      height: size,
+      outerRadius: halfDiag,
+    }
+  }
+
   // Rectangle table: seats distributed across top & bottom (plus ends when >= 6)
   const longSideSeats = clamped <= 4 ? Math.ceil(clamped / 2) : Math.ceil((clamped - 2) / 2)
   const width = Math.max(116, Math.min(380, longSideSeats * 46 + 26))

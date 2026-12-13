@@ -10,6 +10,7 @@ import {
   LayoutGrid,
   Loader2,
   Pencil,
+  RectangleHorizontal,
   RotateCcw,
   RotateCw,
   Save,
@@ -28,6 +29,7 @@ import {
   getPresetTableCount,
   PRESET_MAX_TABLES,
   PRESET_SEATS_PER_TABLE,
+  PRESET_TABLE_SHAPE,
 } from '../../lib/layoutPresets'
 import { requireSupabase } from '../../lib/supabase'
 import { mapRpcErrorMessage } from '../../lib/utils'
@@ -297,7 +299,7 @@ export function AdminLayoutEditorPage() {
       (pos, i) => ({
         clientKey: `new-${crypto.randomUUID()}`,
         table_name: `โต๊ะ ${i + 1}`,
-        shape: 'rectangle' as const,
+        shape: PRESET_TABLE_SHAPE,
         position_x: pos.x,
         position_y: pos.y,
         rotation: 0,
@@ -527,8 +529,17 @@ export function AdminLayoutEditorPage() {
             onClick={() => addTable('rectangle')}
             className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
           >
+            <RectangleHorizontal className="h-4 w-4 text-brand-600" />
+            <span>+ เพิ่มโต๊ะสี่เหลี่ยมผืนผ้า</span>
+          </button>
+          <button
+            type="button"
+            disabled={previewMode}
+            onClick={() => addTable('square')}
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
+          >
             <Square className="h-4 w-4 text-brand-600" />
-            <span>+ เพิ่มโต๊ะสี่เหลี่ยม</span>
+            <span>+ เพิ่มโต๊ะสี่เหลี่ยมจัตุรัส</span>
           </button>
         </div>
 
@@ -580,8 +591,8 @@ export function AdminLayoutEditorPage() {
           </button>
 
           <p className="text-xs leading-relaxed text-[#6f4a2c] sm:max-w-xs">
-            ผังพื้นฐาน = โต๊ะสี่เหลี่ยม 1 ที่นั่งต่อโต๊ะ วางเป็นคู่ (2 โต๊ะติดกัน)
-            แถวละ 5 คู่ ระบบสร้างจำนวนโต๊ะตามจำนวนคนที่กรอก
+            ผังพื้นฐาน = โต๊ะสี่เหลี่ยมจัตุรัส 1 ที่นั่งต่อโต๊ะ วางเป็นคู่
+            (2 โต๊ะติดกัน) แถวละ 5 คู่ ระบบสร้างจำนวนโต๊ะตามจำนวนคนที่กรอก
             (เลขคี่จะเพิ่มอีก 1 โต๊ะให้คู่ครบ)
           </p>
         </div>
@@ -670,7 +681,7 @@ export function AdminLayoutEditorPage() {
                 <label className="mb-1 block text-xs font-semibold text-[#5c3a22]">
                   รูปทรงโต๊ะ (Shape)
                 </label>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
                     onClick={() =>
@@ -696,8 +707,22 @@ export function AdminLayoutEditorPage() {
                         : 'border-[#4a2b18]/18 bg-white text-[#5c3a22] hover:bg-brand-50/70'
                     }`}
                   >
+                    <RectangleHorizontal className="h-3.5 w-3.5" />
+                    <span>ผืนผ้า</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateSelectedTable((t) => ({ ...t, shape: 'square' }))
+                    }
+                    className={`flex items-center justify-center gap-1.5 rounded-[8px] border py-2 text-xs font-semibold transition ${
+                      selectedTable.shape === 'square'
+                        ? 'border-brand-600 bg-brand-50 text-brand-700'
+                        : 'border-[#4a2b18]/18 bg-white text-[#5c3a22] hover:bg-brand-50/70'
+                    }`}
+                  >
                     <Square className="h-3.5 w-3.5" />
-                    <span>สี่เหลี่ยม</span>
+                    <span>จัตุรัส</span>
                   </button>
                 </div>
               </div>

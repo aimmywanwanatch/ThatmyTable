@@ -3,6 +3,9 @@ import { getTableDimensions, SEAT_DIAMETER } from './seatGeometry'
 /** Basic preset: every table holds exactly 1 seat. */
 export const PRESET_SEATS_PER_TABLE = 1
 
+/** Basic preset shape: square tables paired side by side. */
+export const PRESET_TABLE_SHAPE = 'square' as const
+
 /** Pairs per row before the preset starts a new row. */
 export const PRESET_PAIRS_PER_ROW = 5
 
@@ -23,7 +26,7 @@ export function getPresetPositions(
   tableCount: number,
 ): Array<{ x: number; y: number }> {
   const count = Math.max(1, Math.min(PRESET_MAX_TABLES, Math.floor(tableCount)))
-  const dims = getTableDimensions('rectangle', PRESET_SEATS_PER_TABLE)
+  const dims = getTableDimensions(PRESET_TABLE_SHAPE, PRESET_SEATS_PER_TABLE)
   const halfW = dims.width / 2 + SEAT_DIAMETER / 2
   const halfH = dims.height / 2 + SEAT_DIAMETER / 2
   const pairGap = 12

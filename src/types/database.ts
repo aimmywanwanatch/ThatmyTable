@@ -1,5 +1,5 @@
 export type RoomStatus = 'draft' | 'open' | 'closed'
-export type TableShape = 'circle' | 'rectangle'
+export type TableShape = 'circle' | 'rectangle' | 'square'
 export type BookingStatus = 'active' | 'cancelled'
 export type CancelledBy = 'student' | 'admin' | null
 
