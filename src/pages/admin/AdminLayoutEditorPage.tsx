@@ -1,0 +1,680 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CheckCircle2,
+  Circle,
+  Eye,
+  Loader2,
+  Pencil,
+  RotateCcw,
+  RotateCw,
+  Save,
+  Square,
+  Trash2,
+  Users,
+} from 'lucide-react'
+import {
+  FloorPlanCanvas,
+  type CanvasSeatItem,
+  type CanvasTableItem,
+} from '../../components/FloorPlanCanvas'
+import { SeatStatusLegend } from '../../components/SeatStatusLegend'
+import { requireSupabase } from '../../lib/supabase'
+import { mapRpcErrorMessage } from '../../lib/utils'
+import type {
+  EditableTable,
+  Room,
+  SeatRow,
+  TableRow,
+  TableShape,
+} from '../../types/database'
+
+export function AdminLayoutEditorPage() {
+  const { roomId } = useParams<{ roomId: string }>()
+  const [room, setRoom] = useState<Room | null>(null)
+  const [tables, setTables] = useState<EditableTable[]>([])
+  const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const [previewMode, setPreviewMode] = useState(false)
+  const [dirty, setDirty] = useState(false)
+
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [warning, setWarning] = useState<string | null>(null)
+  const [savedNotice, setSavedNotice] = useState<string | null>(null)
+
+  const loadLayout = useCallback(
+    async (showSpinner = true) => {
+      if (!roomId) return
+      if (showSpinner) setLoading(true)
+      setError(null)
+      try {
+      const sb = requireSupabase()
+      const [
+        { data: roomRow, error: roomErr },
+        { data: tableRows, error: tableErr },
+        { data: seatRows, error: seatErr },
+        { data: activeBookings, error: bookErr },
+      ] = await Promise.all([
+        sb.from('rooms').select('*').eq('id', roomId).single(),
+        sb.from('tables').select('*').eq('room_id', roomId).order('created_at'),
+        sb.from('seats').select('*').eq('room_id', roomId).order('seat_number'),
+        sb
+          .from('bookings')
+          .select('seat_id')
+          .eq('room_id', roomId)
+          .eq('status', 'active'),
+      ])
+
+      if (roomErr) throw roomErr
+      if (tableErr) throw tableErr
+      if (seatErr) throw seatErr
+      if (bookErr) throw bookErr
+
+      setRoom(roomRow as Room)
+      const occupiedSeatIds = new Set((activeBookings ?? []).map((b) => b.seat_id))
+
+      const seatsByTable = new Map<string, SeatRow[]>()
+      for (const s of (seatRows ?? []) as SeatRow[]) {
+        const list = seatsByTable.get(s.table_id) ?? []
+        list.push(s)
+        seatsByTable.set(s.table_id, list)
+      }
+
+      const loaded: EditableTable[] = ((tableRows ?? []) as TableRow[]).map((t) => {
+        const tSeats = seatsByTable.get(t.id) ?? []
+        const disabledNums = tSeats
+          .filter((s) => !s.is_enabled)
+          .map((s) => s.seat_number)
+        const occupiedNums = tSeats
+          .filter((s) => occupiedSeatIds.has(s.id))
+          .map((s) => s.seat_number)
+        return {
+          id: t.id,
+          clientKey: t.id,
+          table_name: t.table_name,
+          shape: t.shape,
+          position_x: Number(t.position_x),
+          position_y: Number(t.position_y),
+          rotation: Number(t.rotation),
+          seat_count: t.seat_count,
+          disabled_seat_numbers: disabledNums,
+          occupied_seat_numbers: occupiedNums,
+        }
+      })
+
+      setTables(loaded)
+      setSelectedKey((prev) =>
+        prev && loaded.some((t) => t.clientKey === prev) ? prev : loaded[0]?.clientKey ?? null,
+      )
+      setDirty(false)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'ไม่สามารถโหลดผังที่นั่งได้')
+    } finally {
+      setLoading(false)
+    }
+  }, [roomId])
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      void loadLayout(false)
+    }, 0)
+    return () => window.clearTimeout(id)
+  }, [loadLayout])
+
+  const selectedTable = useMemo(
+    () => tables.find((t) => t.clientKey === selectedKey) ?? null,
+    [tables, selectedKey],
+  )
+
+  const maxOccupiedOnSelected = useMemo(() => {
+    if (!selectedTable || selectedTable.occupied_seat_numbers.length === 0) return 0
+    return Math.max(...selectedTable.occupied_seat_numbers)
+  }, [selectedTable])
+
+  const canvasTables: CanvasTableItem[] = useMemo(() => {
+    return tables.map((t) => {
+      const seats: CanvasSeatItem[] = []
+      for (let i = 1; i <= t.seat_count; i++) {
+        seats.push({
+          id: `${t.clientKey}-seat-${i}`,
+          seat_number: i,
+          is_enabled: !t.disabled_seat_numbers.includes(i),
+          is_reserved: t.occupied_seat_numbers.includes(i),
+        })
+      }
+      return {
+        key: t.clientKey,
+        table_name: t.table_name,
+        shape: t.shape,
+        position_x: t.position_x,
+        position_y: t.position_y,
+        rotation: t.rotation,
+        seat_count: t.seat_count,
+        seats,
+      }
+    })
+  }, [tables])
+
+  const addTable = (shape: TableShape) => {
+    setWarning(null)
+    setSavedNotice(null)
+    const idx = tables.length + 1
+    const offset = (tables.length % 5) * 40
+    const newTable: EditableTable = {
+      clientKey: `new-${crypto.randomUUID()}`,
+      table_name: `โต๊ะ ${idx}`,
+      shape,
+      position_x: 240 + offset,
+      position_y: 220 + offset,
+      rotation: 0,
+      seat_count: shape === 'circle' ? 6 : 4,
+      disabled_seat_numbers: [],
+      occupied_seat_numbers: [],
+    }
+    setTables((prev) => [...prev, newTable])
+    setSelectedKey(newTable.clientKey)
+    setDirty(true)
+  }
+
+  const updateSelectedTable = (updater: (t: EditableTable) => EditableTable) => {
+    if (!selectedKey) return
+    setWarning(null)
+    setSavedNotice(null)
+    setTables((prev) =>
+      prev.map((t) => (t.clientKey === selectedKey ? updater(t) : t)),
+    )
+    setDirty(true)
+  }
+
+  const handleMoveTable = (key: string, x: number, y: number) => {
+    setSavedNotice(null)
+    setTables((prev) =>
+      prev.map((t) =>
+        t.clientKey === key ? { ...t, position_x: x, position_y: y } : t,
+      ),
+    )
+    setDirty(true)
+  }
+
+  const handleToggleSeatEnabled = (table: CanvasTableItem, seat: CanvasSeatItem) => {
+    const target = tables.find((t) => t.clientKey === table.key)
+    if (!target) return
+
+    if (target.occupied_seat_numbers.includes(seat.seat_number)) {
+      setWarning(
+        `ไม่สามารถปิดใช้งานที่นั่ง ${seat.seat_number} ของ "${target.table_name}" ได้ เนื่องจากมีผู้จองอยู่ กรุณายกเลิกการจองก่อน`,
+      )
+      return
+    }
+
+    setWarning(null)
+    setSavedNotice(null)
+    setTables((prev) =>
+      prev.map((t) => {
+        if (t.clientKey !== table.key) return t
+        const exists = t.disabled_seat_numbers.includes(seat.seat_number)
+        return {
+          ...t,
+          disabled_seat_numbers: exists
+            ? t.disabled_seat_numbers.filter((n) => n !== seat.seat_number)
+            : [...t.disabled_seat_numbers, seat.seat_number],
+        }
+      }),
+    )
+    setDirty(true)
+  }
+
+  const handleDeleteSelectedTable = () => {
+    if (!selectedTable) return
+    if (selectedTable.occupied_seat_numbers.length > 0) {
+      setWarning(
+        `ไม่สามารถลบ "${selectedTable.table_name}" ได้ เพราะมีที่นั่งที่ถูกจองอยู่ (${selectedTable.occupied_seat_numbers.length} ที่นั่ง) กรุณายกเลิกการจองก่อน`,
+      )
+      return
+    }
+    setWarning(null)
+    setSavedNotice(null)
+    setTables((prev) => prev.filter((t) => t.clientKey !== selectedTable.clientKey))
+    setSelectedKey(null)
+    setDirty(true)
+  }
+
+  const handleSeatCountChange = (nextCount: number) => {
+    if (!selectedTable) return
+    const clamped = Math.max(1, Math.min(32, nextCount))
+    if (clamped < maxOccupiedOnSelected) {
+      setWarning(
+        `ไม่สามารถลดจำนวนที่นั่งต่ำกว่าหมายเลข ${maxOccupiedOnSelected} ได้ เพราะที่นั่งหมายเลข ${maxOccupiedOnSelected} มีผู้จองอยู่`,
+      )
+      return
+    }
+    updateSelectedTable((t) => ({
+      ...t,
+      seat_count: clamped,
+      disabled_seat_numbers: t.disabled_seat_numbers.filter((n) => n <= clamped),
+    }))
+  }
+
+  const handleSaveLayout = async () => {
+    if (!roomId) return
+    setSaving(true)
+    setError(null)
+    setWarning(null)
+    setSavedNotice(null)
+
+    try {
+      const sb = requireSupabase()
+      const payload = tables.map((t) => ({
+        id: t.id ?? null,
+        table_name: t.table_name.trim() || 'โต๊ะ',
+        shape: t.shape,
+        position_x: t.position_x,
+        position_y: t.position_y,
+        rotation: t.rotation,
+        seat_count: t.seat_count,
+        disabled_seat_numbers: t.disabled_seat_numbers,
+      }))
+
+      const { data, error: rpcErr } = await sb.rpc('admin_save_room_layout', {
+        p_room_id: roomId,
+        p_tables: payload,
+      })
+
+      if (rpcErr) throw rpcErr
+      const result = data as { ok: boolean; error_code?: string } & Record<string, unknown>
+      if (!result.ok) {
+        setWarning(mapRpcErrorMessage(result.error_code, result))
+        return
+      }
+
+      await loadLayout()
+      setSavedNotice('บันทึกผังที่นั่งเรียบร้อยแล้ว (Layout saved)')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'บันทึกผังที่นั่งไม่สำเร็จ')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-slate-500">
+        <Loader2 className="h-7 w-7 animate-spin text-indigo-600" />
+        <p className="text-sm">กำลังโหลดตัวแก้ไขผังที่นั่ง...</p>
+      </div>
+    )
+  }
+
+  if (!room) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-10 text-center">
+        <p className="text-sm text-rose-600">{error ?? 'ไม่พบห้องนี้'}</p>
+        <Link
+          to="/admin"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>กลับแดชบอร์ด</span>
+        </Link>
+      </div>
+    )
+  }
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
+      {/* Top Bar */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <Link
+            to="/admin"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            title="กลับแดชบอร์ด"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-lg font-bold text-slate-900 sm:text-xl">
+                {room.room_name}
+              </h1>
+              <span className="rounded-lg bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-700">
+                {room.room_code}
+              </span>
+              {dirty && (
+                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                  ยังไม่บันทึก
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-slate-500">
+              ตัวแก้ไขผังโต๊ะและที่นั่ง (Layout Editor)
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to={`/admin/rooms/${room.id}/bookings`}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:text-sm"
+          >
+            <Users className="h-4 w-4" />
+            <span>จัดการผู้จอง</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setPreviewMode((p) => !p)}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition sm:text-sm ${
+              previewMode
+                ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
+                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            {previewMode ? (
+              <>
+                <Pencil className="h-4 w-4" />
+                <span>กลับไปแก้ไข</span>
+              </>
+            ) : (
+              <>
+                <Eye className="h-4 w-4" />
+                <span>ดูตัวอย่าง</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleSaveLayout}
+            disabled={saving}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60 sm:text-sm"
+          >
+            {saving ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Save className="h-4 w-4" />
+            )}
+            <span>บันทึกผัง</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Add Table Controls + Legend */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={previewMode}
+            onClick={() => addTable('circle')}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 disabled:opacity-50"
+          >
+            <Circle className="h-4 w-4 text-indigo-600" />
+            <span>+ เพิ่มโต๊ะกลม</span>
+          </button>
+          <button
+            type="button"
+            disabled={previewMode}
+            onClick={() => addTable('rectangle')}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 disabled:opacity-50"
+          >
+            <Square className="h-4 w-4 text-indigo-600" />
+            <span>+ เพิ่มโต๊ะสี่เหลี่ยม</span>
+          </button>
+        </div>
+
+        <SeatStatusLegend showSelected={false} />
+      </div>
+
+      {/* Alerts */}
+      {error && (
+        <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700 sm:text-sm">
+          {error}
+        </div>
+      )}
+      {warning && (
+        <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-900 sm:text-sm">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+          <span>{warning}</span>
+        </div>
+      )}
+      {savedNotice && (
+        <div className="mb-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800 sm:text-sm">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+          <span>{savedNotice}</span>
+        </div>
+      )}
+
+      {/* Main Grid: Canvas + Properties Panel */}
+      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+        <FloorPlanCanvas
+          mode={previewMode ? 'preview' : 'editor'}
+          tables={canvasTables}
+          selectedTableKey={selectedKey}
+          onSelectTable={setSelectedKey}
+          onMoveTable={handleMoveTable}
+          onSelectSeat={previewMode ? undefined : handleToggleSeatEnabled}
+        />
+
+        {/* Table Properties Panel */}
+        <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <h2 className="text-sm font-bold text-slate-900">
+            คุณสมบัติโต๊ะ (Table Properties)
+          </h2>
+
+          {!selectedTable ? (
+            <div className="mt-4 rounded-xl bg-slate-50 p-4 text-xs leading-relaxed text-slate-500">
+              คลิกเลือกโต๊ะบนผังเพื่อแก้ไขชื่อ รูปทรง จำนวนที่นั่ง การหมุน หรือลบโต๊ะ
+            </div>
+          ) : (
+            <div className="mt-4 space-y-4">
+              {selectedTable.occupied_seat_numbers.length > 0 && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                  <div className="font-semibold">
+                    โต๊ะนี้มีผู้จองอยู่ {selectedTable.occupied_seat_numbers.length} ที่นั่ง
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-amber-800">
+                    คุณสามารถย้ายตำแหน่งหรือหมุนโต๊ะได้ แต่ไม่สามารถลบโต๊ะ หรือลดจำนวนที่นั่งต่ำกว่าหมายเลข{' '}
+                    {maxOccupiedOnSelected} ได้
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  ชื่อโต๊ะ (Table Name)
+                </label>
+                <input
+                  type="text"
+                  maxLength={60}
+                  value={selectedTable.table_name}
+                  onChange={(e) =>
+                    updateSelectedTable((t) => ({
+                      ...t,
+                      table_name: e.target.value,
+                    }))
+                  }
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  รูปทรงโต๊ะ (Shape)
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateSelectedTable((t) => ({ ...t, shape: 'circle' }))
+                    }
+                    className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-semibold transition ${
+                      selectedTable.shape === 'circle'
+                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <Circle className="h-3.5 w-3.5" />
+                    <span>โต๊ะกลม</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateSelectedTable((t) => ({ ...t, shape: 'rectangle' }))
+                    }
+                    className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-semibold transition ${
+                      selectedTable.shape === 'rectangle'
+                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <Square className="h-3.5 w-3.5" />
+                    <span>สี่เหลี่ยม</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-700">
+                  <span>จำนวนที่นั่ง (Seats)</span>
+                  <span className="font-mono text-indigo-600">
+                    {selectedTable.seat_count} ที่นั่ง
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleSeatCountChange(selectedTable.seat_count - 1)}
+                    className="h-9 w-9 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold hover:bg-slate-100"
+                  >
+                    -
+                  </button>
+                  <input
+                    type="number"
+                    min={Math.max(1, maxOccupiedOnSelected)}
+                    max={32}
+                    value={selectedTable.seat_count}
+                    onChange={(e) =>
+                      handleSeatCountChange(Number.parseInt(e.target.value, 10) || 1)
+                    }
+                    className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-center text-sm font-semibold outline-none focus:border-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleSeatCountChange(selectedTable.seat_count + 1)}
+                    className="h-9 w-9 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold hover:bg-slate-100"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-700">
+                  <span>การหมุนโต๊ะ (Rotation)</span>
+                  <span className="font-mono text-slate-600">
+                    {selectedTable.rotation}°
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateSelectedTable((t) => ({
+                        ...t,
+                        rotation: (t.rotation - 15 + 360) % 360,
+                      }))
+                    }
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100"
+                    title="หมุนซ้าย 15°"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </button>
+                  <input
+                    type="range"
+                    min={0}
+                    max={345}
+                    step={15}
+                    value={selectedTable.rotation}
+                    onChange={(e) =>
+                      updateSelectedTable((t) => ({
+                        ...t,
+                        rotation: Number(e.target.value),
+                      }))
+                    }
+                    className="w-full accent-indigo-600"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateSelectedTable((t) => ({
+                        ...t,
+                        rotation: (t.rotation + 15) % 360,
+                      }))
+                    }
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100"
+                    title="หมุนขวา 15°"
+                  >
+                    <RotateCw className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                    ตำแหน่ง X
+                  </label>
+                  <input
+                    type="number"
+                    step={10}
+                    min={60}
+                    value={Math.round(selectedTable.position_x)}
+                    onChange={(e) =>
+                      updateSelectedTable((t) => ({
+                        ...t,
+                        position_x: Math.max(60, Number(e.target.value) || 60),
+                      }))
+                    }
+                    className="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                    ตำแหน่ง Y
+                  </label>
+                  <input
+                    type="number"
+                    step={10}
+                    min={60}
+                    value={Math.round(selectedTable.position_y)}
+                    onChange={(e) =>
+                      updateSelectedTable((t) => ({
+                        ...t,
+                        position_y: Math.max(60, Number(e.target.value) || 60),
+                      }))
+                    }
+                    className="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <div className="border-t border-slate-100 pt-3">
+                <button
+                  type="button"
+                  onClick={handleDeleteSelectedTable}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
+                >
+                  <Trash2 className="h-4 w-4" />
+                  <span>ลบโต๊ะนี้</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  )
+}

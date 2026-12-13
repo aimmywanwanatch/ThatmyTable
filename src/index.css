@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Noto Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+  }
+}
+
+/* Dotted canvas grid for layout editor and student floor plan */
+.canvas-grid {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.seat-disabled-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #f1f5f9,
+    #f1f5f9 4px,
+    #e2e8f0 4px,
+    #e2e8f0 8px
+  );
+}
