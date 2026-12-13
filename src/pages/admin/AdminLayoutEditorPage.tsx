@@ -2,10 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   AlertTriangle,
+  Armchair,
   ArrowLeft,
   CheckCircle2,
   Circle,
   Eye,
+  LayoutGrid,
   Loader2,
   Pencil,
   RotateCcw,
@@ -21,6 +23,11 @@ import {
   type CanvasTableItem,
 } from '../../components/FloorPlanCanvas'
 import { SeatStatusLegend } from '../../components/SeatStatusLegend'
+import {
+  getPresetPositions,
+  getPresetSeatsPerTable,
+  PRESET_TABLE_COUNT,
+} from '../../lib/layoutPresets'
 import { requireSupabase } from '../../lib/supabase'
 import { mapRpcErrorMessage } from '../../lib/utils'
 import type {
@@ -44,6 +51,9 @@ export function AdminLayoutEditorPage() {
   const [error, setError] = useState<string | null>(null)
   const [warning, setWarning] = useState<string | null>(null)
   const [savedNotice, setSavedNotice] = useState<string | null>(null)
+
+  const [presetSeats, setPresetSeats] = useState(30)
+  const [presetNotice, setPresetNotice] = useState<string | null>(null)
 
   const loadLayout = useCallback(
     async (showSpinner = true) => {
@@ -258,6 +268,108 @@ export function AdminLayoutEditorPage() {
     }))
   }
 
+  const handleApplyPresetLayout = () => {
+    setWarning(null)
+    setSavedNotice(null)
+    setPresetNotice(null)
+
+    if (tables.some((t) => t.occupied_seat_numbers.length > 0)) {
+      setWarning(
+        'ห้องนี้มีที่นั่งที่ถูกจองอยู่ จึงแทนที่ผังเดิมด้วยผังพื้นฐานไม่ได้ กรุณายกเลิกการจองก่อน',
+      )
+      return
+    }
+
+    const targetSeats = Math.max(1, Math.min(500, presetSeats || 1))
+    if (targetSeats > PRESET_TABLE_COUNT * 8) {
+      setWarning(
+        `ผังพื้นฐาน 3 แถว 5 คอลัมน์ รองรับได้สูงสุด ${PRESET_TABLE_COUNT * 8} ที่นั่ง กรุณาลดจำนวนที่นั่งลง`,
+      )
+      return
+    }
+
+    if (
+      tables.length > 0 &&
+      !window.confirm(
+        'การจัดผังพื้นฐานจะแทนที่โต๊ะทั้งหมดในผังปัจจุบัน (ยังไม่บันทึกจนกว่าจะกด "บันทึกผัง") ต้องการทำต่อหรือไม่?',
+      )
+    ) {
+      return
+    }
+
+    const seatsPerTable = getPresetSeatsPerTable(targetSeats)
+    const next: EditableTable[] = getPresetPositions(seatsPerTable).map(
+      (pos, i) => ({
+        clientKey: `new-${crypto.randomUUID()}`,
+        table_name: `โต๊ะ ${i + 1}`,
+        shape: 'rectangle' as const,
+        position_x: pos.x,
+        position_y: pos.y,
+        rotation: 0,
+        seat_count: seatsPerTable,
+        disabled_seat_numbers: [],
+        occupied_seat_numbers: [],
+      }),
+    )
+
+    setTables(next)
+    setSelectedKey(next[0]?.clientKey ?? null)
+    setDirty(true)
+    setPresetNotice(
+      `จัดผังพื้นฐานแล้ว: ${PRESET_TABLE_COUNT} โต๊ะ × ${seatsPerTable} ที่นั่ง = ${PRESET_TABLE_COUNT * seatsPerTable} ที่นั่ง (กด "บันทึกผัง" เพื่อยืนยัน)`,
+    )
+  }
+
+  const handleAddSeatsByPeople = () => {
+    setWarning(null)
+    setSavedNotice(null)
+    setPresetNotice(null)
+
+    const targetSeats = Math.max(1, Math.min(500, presetSeats || 1))
+    const currentCapacity = tables.reduce((sum, t) => sum + t.seat_count, 0)
+    if (currentCapacity >= targetSeats) {
+      setWarning(
+        `ผังปัจจุบันมีความจุ ${currentCapacity} ที่นั่ง มากกว่าหรือเท่ากับจำนวนที่ระบุแล้ว`,
+      )
+      return
+    }
+
+    const startY = tables.length
+      ? Math.max(...tables.map((t) => t.position_y)) + 200
+      : 160
+    const next = [...tables]
+    let remaining = targetSeats - currentCapacity
+    let slot = 0
+    let addedCapacity = 0
+
+    while (remaining > 0) {
+      const seatCount = Math.min(4, remaining)
+      const column = slot % 5
+      const row = Math.floor(slot / 5)
+      next.push({
+        clientKey: `new-${crypto.randomUUID()}`,
+        table_name: `โต๊ะ ${next.length + 1}`,
+        shape: 'rectangle',
+        position_x: 140 + column * 180,
+        position_y: startY + row * 220,
+        rotation: 0,
+        seat_count: seatCount,
+        disabled_seat_numbers: [],
+        occupied_seat_numbers: [],
+      })
+      remaining -= seatCount
+      addedCapacity += seatCount
+      slot += 1
+    }
+
+    setTables(next)
+    setSelectedKey(next[next.length - 1]?.clientKey ?? null)
+    setDirty(true)
+    setPresetNotice(
+      `เพิ่มที่นั่งตามจำนวนคนแล้ว ${addedCapacity} ที่นั่ง รวมเป็น ${currentCapacity + addedCapacity} ที่นั่ง (กด "บันทึกผัง" เพื่อยืนยัน)`,
+    )
+  }
+
   const handleSaveLayout = async () => {
     if (!roomId) return
     setSaving(true)
@@ -426,6 +538,64 @@ export function AdminLayoutEditorPage() {
         </div>
 
         <SeatStatusLegend showSelected={false} />
+      </div>
+
+      {/* Common preset layouts */}
+      <div className="mb-4 rounded-[8px] app-card p-3">
+        <div className="flex flex-wrap items-end gap-2">
+          <div className="w-full sm:w-44">
+            <label
+              htmlFor="preset-seats"
+              className="mb-1 block text-xs font-semibold text-[#5c3a22]"
+            >
+              จำนวนที่นั่งรวม (คน)
+            </label>
+            <input
+              id="preset-seats"
+              type="number"
+              min={1}
+              max={120}
+              value={presetSeats}
+              disabled={previewMode}
+              onChange={(e) =>
+                setPresetSeats(Math.max(1, Number.parseInt(e.target.value, 10) || 1))
+              }
+              className="w-full rounded-[8px] border-2 border-[#4a2b18] px-3 py-2 text-sm font-semibold outline-none focus:border-brand-500 disabled:opacity-50"
+            />
+          </div>
+
+          <button
+            type="button"
+            disabled={previewMode}
+            onClick={handleApplyPresetLayout}
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
+          >
+            <LayoutGrid className="h-4 w-4 text-brand-600" />
+            <span>จัดผังพื้นฐาน 3×5</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={previewMode}
+            onClick={handleAddSeatsByPeople}
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-white px-3 py-2 text-xs font-semibold text-[#4a2b18] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-50 disabled:opacity-50"
+          >
+            <Armchair className="h-4 w-4 text-brand-600" />
+            <span>เพิ่มที่นั่งตามจำนวนคน</span>
+          </button>
+
+          <p className="text-xs leading-relaxed text-[#6f4a2c] sm:max-w-xs">
+            ผังพื้นฐาน = โต๊ะสี่เหลี่ยมวางคู่กัน 3 แถว 5 คอลัมน์ (15 โต๊ะ)
+            ระบบจะคำนวณที่นั่งต่อโต๊ะจากจำนวนคนที่กรอก
+          </p>
+        </div>
+
+        {presetNotice && (
+          <p className="mt-2 flex items-center gap-1.5 rounded-[8px] bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+            <span>{presetNotice}</span>
+          </p>
+        )}
       </div>
 
       {/* Alerts */}
