@@ -29,7 +29,6 @@ import {
   cleanStudentName,
   clearLocalBookingToken,
   formatThaiDateTime,
-  getDeviceId,
   getLocalBookingToken,
   mapRpcErrorMessage,
   saveLocalBookingToken,
@@ -303,16 +302,9 @@ export function StudentRoomPage() {
         p_room_code: room.room_code,
         p_seat_id: selectedSeat.seatId,
         p_student_name: cleanName,
-        p_device_id: getDeviceId(),
       })
 
       if (error) {
-        if (error.code === 'PGRST202') {
-          setBookingError(
-            'ฐานข้อมูลยังไม่รองรับกฎ 1 เครื่องต่อ 1 ที่นั่ง กรุณารันไฟล์ supabase/migrations/0003_one_seat_per_device.sql ใน Supabase ก่อน',
-          )
-          return
-        }
         throw error
       }
       const res = data as {
@@ -793,7 +785,7 @@ export function StudentRoomPage() {
                   className="soft-input w-full px-3.5 py-2.5 text-sm"
                 />
                 <p className="mt-1.5 text-[11px] text-[#8f6a4d]">
-                  จำกัด 1 เครื่องต่อ 1 ที่นั่งต่อห้องต่อรอบ และชื่อของคุณจะไม่แสดงให้ผู้เรียนคนอื่นเห็น
+                  ชื่อของคุณจะไม่แสดงให้ผู้เรียนคนอื่นเห็น
                 </p>
               </div>
 
