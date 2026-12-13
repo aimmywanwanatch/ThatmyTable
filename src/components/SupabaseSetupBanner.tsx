@@ -2,7 +2,7 @@ import { AlertTriangle, Database } from 'lucide-react'
 
 export function SupabaseSetupBanner() {
   return (
-    <div className="mx-auto my-8 max-w-2xl rounded-2xl border border-amber-200 bg-amber-50 p-6 text-slate-800 shadow-sm">
+    <div className="mx-auto my-8 max-w-2xl rounded-[26px] border border-amber-200 bg-amber-50 p-6 text-slate-800 shadow-sm">
       <div className="flex items-start gap-3">
         <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-amber-600" />
         <div className="space-y-3 text-sm">

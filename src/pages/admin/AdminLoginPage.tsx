@@ -75,12 +75,12 @@ export function AdminLoginPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-72px)] max-w-md flex-col justify-center px-4 py-10">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="app-panel p-6 sm:p-8">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
-            <ShieldCheck className="h-6 w-6" />
+          <div className="brand-gradient mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[22px] text-white shadow-[0_18px_30px_-18px_rgba(98,54,189,0.95)]">
+            <ShieldCheck className="h-7 w-7" />
           </div>
-          <h1 className="text-xl font-bold text-slate-900">
+          <h1 className="text-xl font-bold text-brand-950">
             {mode === 'login'
               ? 'เข้าสู่ระบบผู้ดูแล (Admin Login)'
               : 'สมัครบัญชีผู้ดูแล (Admin Sign Up)'}
@@ -90,14 +90,14 @@ export function AdminLoginPage() {
           </p>
         </div>
 
-        <div className="mb-5 grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-xs font-medium">
+        <div className="mb-5 grid grid-cols-2 rounded-full bg-brand-100/70 p-1 text-xs font-medium">
           <button
             type="button"
             onClick={() => {
               setMode('login')
               setError(null)
             }}
-            className={`rounded-lg py-2 transition ${
+            className={`rounded-full py-2 transition ${
               mode === 'login'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -111,7 +111,7 @@ export function AdminLoginPage() {
               setMode('signup')
               setError(null)
             }}
-            className={`rounded-lg py-2 transition ${
+            className={`rounded-full py-2 transition ${
               mode === 'signup'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -151,7 +151,7 @@ export function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="teacher@school.ac.th"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                className="soft-input w-full py-2.5 pl-9 pr-3 text-sm text-slate-900"
               />
             </div>
           </div>
@@ -173,7 +173,7 @@ export function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                className="soft-input w-full py-2.5 pl-9 pr-3 text-sm text-slate-900"
               />
             </div>
           </div>
@@ -181,7 +181,7 @@ export function AdminLoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[18px] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_30px_-20px_rgba(98,54,189,0.95)] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />

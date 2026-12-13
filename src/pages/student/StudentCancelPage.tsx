@@ -117,7 +117,7 @@ export function StudentCancelPage() {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-8 sm:py-12">
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="app-panel p-6 sm:p-8">
         <div className="mb-5">
           <Link
             to="/"
@@ -126,7 +126,7 @@ export function StudentCancelPage() {
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>กลับหน้าหลัก</span>
           </Link>
-          <h1 className="mt-3 text-xl font-bold text-slate-900">
+          <h1 className="mt-3 text-xl font-bold text-brand-950">
             ตรวจสอบ / ยกเลิกการจองที่นั่ง
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -143,13 +143,13 @@ export function StudentCancelPage() {
               value={token}
               onChange={(e) => setToken(e.target.value)}
               placeholder="วางรหัสยกเลิก (Cancellation Token)"
-              className="w-full rounded-xl border border-slate-300 py-2.5 pl-9 pr-3 font-mono text-xs outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+              className="soft-input w-full py-2.5 pl-9 pr-3 font-mono text-xs"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+            className="brand-gradient flex w-full items-center justify-center gap-1.5 rounded-[18px] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_30px_-20px_rgba(98,54,189,0.95)] transition hover:brightness-110 disabled:opacity-60"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -175,7 +175,7 @@ export function StudentCancelPage() {
 
         {booking && (
           <div className="mt-6 space-y-4 border-t border-slate-100 pt-5">
-            <div className="space-y-2.5 rounded-2xl bg-slate-50 p-4 text-sm">
+            <div className="space-y-2.5 rounded-[26px] bg-brand-50/70 p-4 text-sm">
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">ห้อง</span>
                 <span className="font-semibold text-slate-900">
@@ -184,7 +184,7 @@ export function StudentCancelPage() {
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500">โต๊ะ / ที่นั่ง</span>
-                <span className="font-bold text-indigo-700">
+                <span className="font-bold text-brand-700">
                   {booking.table_name} • ที่นั่ง {booking.seat_number}
                 </span>
               </div>
@@ -225,7 +225,7 @@ export function StudentCancelPage() {
                   <span>ขอยกเลิกการจองนี้</span>
                 </button>
               ) : (
-                <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4">
+                <div className="rounded-[26px] border border-rose-200 bg-rose-50 p-4">
                   <p className="text-xs font-semibold text-rose-900">
                     ยืนยันการยกเลิกที่นั่ง {booking.table_name} ที่นั่ง {booking.seat_number} ใช่หรือไม่?
                   </p>
@@ -242,7 +242,7 @@ export function StudentCancelPage() {
                     <button
                       type="button"
                       onClick={() => setConfirmStep(false)}
-                      className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                      className="rounded-xl border border-white/70 bg-white/85 backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-50/70"
                     >
                       ยกเลิกคำสั่ง
                     </button>
@@ -252,7 +252,7 @@ export function StudentCancelPage() {
             ) : (
               <Link
                 to={`/room/${encodeURIComponent(booking.room_code)}`}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="brand-gradient flex w-full items-center justify-center gap-1.5 rounded-[18px] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_30px_-20px_rgba(98,54,189,0.95)] transition hover:brightness-110"
               >
                 <span>กลับไปยังห้อง {booking.room_code}</span>
               </Link>

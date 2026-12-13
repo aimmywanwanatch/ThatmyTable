@@ -16,7 +16,7 @@ export function SeatStatusLegend({ showSelected = true }: SeatStatusLegendProps)
       </div>
 
       {showSelected && (
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-600 bg-indigo-600 px-2.5 py-1 font-medium text-white">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-600 bg-brand-600 px-2.5 py-1 font-medium text-white">
           <Check className="h-3.5 w-3.5" />
           <span>ที่เลือก (Selected)</span>
         </div>
@@ -27,7 +27,7 @@ export function SeatStatusLegend({ showSelected = true }: SeatStatusLegendProps)
         <span>จองแล้ว (Reserved)</span>
       </div>
 
-      <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 font-medium text-slate-600">
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-brand-100/70 px-2.5 py-1 font-medium text-slate-600">
         <Ban className="h-3.5 w-3.5 text-slate-500" />
         <span>ปิดใช้งาน (Unavailable)</span>
       </div>
