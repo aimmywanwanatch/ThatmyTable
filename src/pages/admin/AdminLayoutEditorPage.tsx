@@ -82,7 +82,7 @@ export function AdminLayoutEditorPage() {
   const [warning, setWarning] = useState<string | null>(null)
   const [savedNotice, setSavedNotice] = useState<string | null>(null)
 
-  const [presetSeats, setPresetSeats] = useState(30)
+  const [presetSeats, setPresetSeats] = useState(15)
   const [presetNotice, setPresetNotice] = useState<string | null>(null)
   const [newTableShape, setNewTableShape] = useState<TableShape>('square')
   const [newTableSeats, setNewTableSeats] = useState(1)
@@ -342,7 +342,7 @@ export function AdminLayoutEditorPage() {
     setSelectedKey(next[0]?.clientKey ?? null)
     setDirty(true)
     setPresetNotice(
-      `จัดผังพื้นฐานแล้ว: ${tableCount} โต๊ะ × ${PRESET_SEATS_PER_TABLE} ที่นั่ง = ${tableCount} ที่นั่ง (จับคู่ 2 โต๊ะติดกัน, กด "บันทึกผัง" เพื่อยืนยัน)`,
+      `จัดผังพื้นฐานแล้ว: ${tableCount} โต๊ะ × ${PRESET_SEATS_PER_TABLE} ที่นั่ง = ${tableCount} ที่นั่ง (กด "บันทึกผัง" เพื่อยืนยัน)`,
     )
   }
 
@@ -679,9 +679,8 @@ export function AdminLayoutEditorPage() {
           </button>
 
           <p className="text-xs leading-relaxed text-[#6f4a2c] sm:max-w-xs">
-            ผังพื้นฐาน = โต๊ะสี่เหลี่ยมจัตุรัส 1 ที่นั่งต่อโต๊ะ วางเป็นคู่
-            (2 โต๊ะติดกัน) แถวละ 3 คู่ (3 คอลัมน์) จำนวน 30 คน = 5 แถวพอดี
-            ระบบสร้างจำนวนโต๊ะตามจำนวนคนที่กรอก (เลขคี่เพิ่ม 1 โต๊ะให้คู่ครบ)
+            ผังพื้นฐาน = โต๊ะสี่เหลี่ยมจัตุรัส 1 ที่นั่งต่อโต๊ะ เรียงเป็น 3 คอลัมน์
+            จำนวน 15 คน = 5 แถวพอดี ระบบสร้างจำนวนโต๊ะตามจำนวนคนที่กรอก
           </p>
         </div>
 
