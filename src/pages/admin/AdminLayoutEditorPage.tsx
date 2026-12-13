@@ -25,8 +25,9 @@ import {
 import { SeatStatusLegend } from '../../components/SeatStatusLegend'
 import {
   getPresetPositions,
-  getPresetSeatsPerTable,
-  PRESET_TABLE_COUNT,
+  getPresetTableCount,
+  PRESET_MAX_TABLES,
+  PRESET_SEATS_PER_TABLE,
 } from '../../lib/layoutPresets'
 import { requireSupabase } from '../../lib/supabase'
 import { mapRpcErrorMessage } from '../../lib/utils'
@@ -280,13 +281,8 @@ export function AdminLayoutEditorPage() {
       return
     }
 
-    const targetSeats = Math.max(1, Math.min(500, presetSeats || 1))
-    if (targetSeats > PRESET_TABLE_COUNT * 8) {
-      setWarning(
-        `ผังพื้นฐาน 3 แถว 5 คอลัมน์ รองรับได้สูงสุด ${PRESET_TABLE_COUNT * 8} ที่นั่ง กรุณาลดจำนวนที่นั่งลง`,
-      )
-      return
-    }
+    const targetSeats = Math.max(1, Math.min(PRESET_MAX_TABLES, presetSeats || 1))
+    const tableCount = getPresetTableCount(targetSeats)
 
     if (
       tables.length > 0 &&
@@ -297,8 +293,7 @@ export function AdminLayoutEditorPage() {
       return
     }
 
-    const seatsPerTable = getPresetSeatsPerTable(targetSeats)
-    const next: EditableTable[] = getPresetPositions(seatsPerTable).map(
+    const next: EditableTable[] = getPresetPositions(tableCount).map(
       (pos, i) => ({
         clientKey: `new-${crypto.randomUUID()}`,
         table_name: `โต๊ะ ${i + 1}`,
@@ -306,7 +301,7 @@ export function AdminLayoutEditorPage() {
         position_x: pos.x,
         position_y: pos.y,
         rotation: 0,
-        seat_count: seatsPerTable,
+        seat_count: PRESET_SEATS_PER_TABLE,
         disabled_seat_numbers: [],
         occupied_seat_numbers: [],
       }),
@@ -316,7 +311,7 @@ export function AdminLayoutEditorPage() {
     setSelectedKey(next[0]?.clientKey ?? null)
     setDirty(true)
     setPresetNotice(
-      `จัดผังพื้นฐานแล้ว: ${PRESET_TABLE_COUNT} โต๊ะ × ${seatsPerTable} ที่นั่ง = ${PRESET_TABLE_COUNT * seatsPerTable} ที่นั่ง (กด "บันทึกผัง" เพื่อยืนยัน)`,
+      `จัดผังพื้นฐานแล้ว: ${tableCount} โต๊ะ × ${PRESET_SEATS_PER_TABLE} ที่นั่ง = ${tableCount} ที่นั่ง (จับคู่ 2 โต๊ะติดกัน, กด "บันทึกผัง" เพื่อยืนยัน)`,
     )
   }
 
@@ -571,7 +566,7 @@ export function AdminLayoutEditorPage() {
             className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
           >
             <LayoutGrid className="h-4 w-4 text-brand-600" />
-            <span>จัดผังพื้นฐาน 3×5</span>
+            <span>จัดผังพื้นฐาน (คู่ละ 2 โต๊ะ)</span>
           </button>
 
           <button
@@ -585,8 +580,9 @@ export function AdminLayoutEditorPage() {
           </button>
 
           <p className="text-xs leading-relaxed text-[#6f4a2c] sm:max-w-xs">
-            ผังพื้นฐาน = โต๊ะสี่เหลี่ยมวางคู่กัน 3 แถว 5 คอลัมน์ (15 โต๊ะ)
-            ระบบจะคำนวณที่นั่งต่อโต๊ะจากจำนวนคนที่กรอก
+            ผังพื้นฐาน = โต๊ะสี่เหลี่ยม 1 ที่นั่งต่อโต๊ะ วางเป็นคู่ (2 โต๊ะติดกัน)
+            แถวละ 5 คู่ ระบบสร้างจำนวนโต๊ะตามจำนวนคนที่กรอก
+            (เลขคี่จะเพิ่มอีก 1 โต๊ะให้คู่ครบ)
           </p>
         </div>
 

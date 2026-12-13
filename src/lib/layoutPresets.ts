@@ -1,37 +1,50 @@
 import { getTableDimensions, SEAT_DIAMETER } from './seatGeometry'
 
-/** A common room preset: 3 rows x 5 columns of rectangular tables, placed in pairs. */
-export const PRESET_TABLE_COUNT = 15
+/** Basic preset: every table holds exactly 1 seat. */
+export const PRESET_SEATS_PER_TABLE = 1
 
-/** Seats per table so the preset holds at least the requested number of seats. */
-export function getPresetSeatsPerTable(totalSeats: number): number {
-  return Math.max(1, Math.min(8, Math.ceil(totalSeats / PRESET_TABLE_COUNT)))
+/** Pairs per row before the preset starts a new row. */
+export const PRESET_PAIRS_PER_ROW = 5
+
+/** Upper limit of tables in the basic preset. */
+export const PRESET_MAX_TABLES = 500
+
+/**
+ * Table count for the basic preset: one table per requested seat,
+ * rounded up to an even number so every table has a pair.
+ */
+export function getPresetTableCount(totalSeats: number): number {
+  const seats = Math.max(1, Math.min(PRESET_MAX_TABLES - 1, Math.floor(totalSeats)))
+  return seats % 2 === 0 ? seats : seats + 1
 }
 
-/** 15 table centers: pairs sit close together, pairs and rows are spaced apart. */
+/** Table centers: each pair sits side by side, pairs and rows are spaced apart. */
 export function getPresetPositions(
-  seatsPerTable: number,
+  tableCount: number,
 ): Array<{ x: number; y: number }> {
-  const dims = getTableDimensions('rectangle', seatsPerTable)
+  const count = Math.max(1, Math.min(PRESET_MAX_TABLES, Math.floor(tableCount)))
+  const dims = getTableDimensions('rectangle', PRESET_SEATS_PER_TABLE)
   const halfW = dims.width / 2 + SEAT_DIAMETER / 2
   const halfH = dims.height / 2 + SEAT_DIAMETER / 2
-  const pairPitch = 2 * halfW + 12
-  const groupGap = 2 * halfW + 60
-
-  const xs: number[] = []
-  let x = 60 + halfW
-  xs.push(x, x + pairPitch)
-  x += pairPitch + groupGap
-  xs.push(x, x + pairPitch)
-  x += pairPitch + groupGap
-  xs.push(x)
+  const pairGap = 12
+  const groupGap = 60
+  const pairWidth = 2 * halfW + pairGap
+  const pairStride = pairWidth + groupGap
+  const rowStride = 2 * halfH + 60
 
   const positions: Array<{ x: number; y: number }> = []
-  for (let row = 0; row < 3; row += 1) {
-    const y = 100 + halfH + row * (2 * halfH + 60)
-    for (const colX of xs) {
-      positions.push({ x: Math.round(colX), y: Math.round(y) })
+  const pairCount = Math.ceil(count / 2)
+
+  for (let i = 0; i < pairCount; i += 1) {
+    const row = Math.floor(i / PRESET_PAIRS_PER_ROW)
+    const column = i % PRESET_PAIRS_PER_ROW
+    const x = 60 + halfW + column * pairStride
+    const y = 100 + halfH + row * rowStride
+    positions.push({ x: Math.round(x), y: Math.round(y) })
+    if (i * 2 + 1 < count) {
+      positions.push({ x: Math.round(x + pairWidth), y: Math.round(y) })
     }
   }
+
   return positions
 }
