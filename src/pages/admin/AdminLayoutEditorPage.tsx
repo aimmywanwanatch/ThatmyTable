@@ -357,6 +357,40 @@ export function AdminLayoutEditorPage() {
     setDirty(true)
   }
 
+  /** Remove every table from the layout (active bookings block this). */
+  const handleClearAllTables = () => {
+    if (tables.length === 0) {
+      setWarning('ยังไม่มีโต๊ะในผัง จึงไม่มีอะไรต้องล้าง')
+      return
+    }
+
+    const occupiedCount = tables.reduce(
+      (sum, t) => sum + t.occupied_seat_numbers.length,
+      0,
+    )
+    if (occupiedCount > 0) {
+      setWarning(
+        `ล้างผังทั้งหมดไม่ได้ เพราะมีที่นั่งที่ถูกจองอยู่ ${occupiedCount} ที่นั่ง กรุณายกเลิกการจองก่อน`,
+      )
+      return
+    }
+
+    if (
+      !window.confirm(
+        `ลบโต๊ะทั้งหมด ${tables.length} โต๊ะออกจากผัง (ยังไม่บันทึกจนกว่าจะกด "บันทึกผัง") ต้องการทำต่อหรือไม่?`,
+      )
+    ) {
+      return
+    }
+
+    setWarning(null)
+    setSavedNotice(null)
+    setPresetNotice(null)
+    setTables([])
+    setSelectedKey(null)
+    setDirty(true)
+  }
+
   const handleSeatCountChange = (nextCount: number) => {
     if (!selectedTable) return
     const clamped = Math.max(1, Math.min(32, nextCount))
@@ -549,6 +583,16 @@ export function AdminLayoutEditorPage() {
                 <span>ดูตัวอย่าง</span>
               </>
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleClearAllTables}
+            disabled={previewMode || saving}
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-rose-300 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50 sm:text-sm"
+          >
+            <Trash2 className="h-4 w-4" />
+            <span>ล้างผังทั้งหมด</span>
           </button>
 
           <button
