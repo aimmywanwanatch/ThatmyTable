@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'KT Acai';
+  src: url('/fonts/KT-Acai.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-brand-50: #fff8e8;
   --color-brand-100: #ffefc9;
@@ -20,24 +28,22 @@
   }
 
   body {
-    font-family: 'Noto Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'KT Acai', 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
     margin: 0;
     min-height: 100vh;
     color: #4a2b18;
-    background-color: #43b9e8;
-    background-image:
-      radial-gradient(38rem 18rem at 6% -8%, rgba(255, 255, 255, 0.95), transparent 68%),
-      radial-gradient(30rem 14rem at 92% 2%, rgba(255, 255, 255, 0.9), transparent 70%),
-      radial-gradient(24rem 11rem at 48% 22%, rgba(255, 255, 255, 0.5), transparent 74%),
-      linear-gradient(180deg, #6ed0f4 0%, #38b2e4 58%, #8ddcf6 100%);
+    background-color: #f8eeda;
+    background-image: radial-gradient(rgba(74, 43, 24, 0.07) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
     background-attachment: fixed;
   }
 
   h1,
   h2,
   h3 {
-    font-family: 'Kanit', 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.01em;
+    font-family: 'KT Acai', 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
   }
 
   ::selection {
@@ -66,26 +72,26 @@
 @layer components {
   /* Comic poster card: cream panel, thick brown outline, hard offset shadow */
   .app-panel {
-    border-radius: 28px;
-    border: 3px solid #4a2b18;
-    background-color: #fffaf1;
-    box-shadow: 7px 7px 0 #4a2b18;
-  }
-
-  .app-card {
-    border-radius: 26px;
+    border-radius: 10px;
     border: 3px solid #4a2b18;
     background-color: #fffaf1;
     box-shadow: 6px 6px 0 #4a2b18;
   }
 
+  .app-card {
+    border-radius: 8px;
+    border: 3px solid #4a2b18;
+    background-color: #fffaf1;
+    box-shadow: 5px 5px 0 #4a2b18;
+  }
+
   .app-hero {
-    border-radius: 30px;
+    border-radius: 10px;
     border: 3px solid #4a2b18;
     background-color: #fff7df;
     background-image: radial-gradient(rgba(74, 43, 24, 0.1) 1.2px, transparent 1.2px);
     background-size: 18px 18px;
-    box-shadow: 8px 8px 0 #4a2b18;
+    box-shadow: 7px 7px 0 #4a2b18;
   }
 
   /* Primary action: bright flat gradient with brown outline */
@@ -96,7 +102,7 @@
   }
 
   .soft-input {
-    border-radius: 16px;
+    border-radius: 8px;
     border: 2.5px solid #4a2b18;
     background-color: #ffffff;
     box-shadow: 3px 3px 0 rgba(74, 43, 24, 0.22);
@@ -109,5 +115,12 @@
     outline: none;
     background-color: #fffdf4;
     box-shadow: 4px 4px 0 #ffb628;
+  }
+
+  /* Sticker artwork: transparent PNG with a soft drop shadow */
+  .decor-sticker {
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(3px 4px 0 rgba(74, 43, 24, 0.18));
   }
 }

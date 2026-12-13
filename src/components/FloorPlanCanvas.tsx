@@ -129,7 +129,7 @@ export function FloorPlanCanvas({
   }
 
   return (
-    <div className="relative flex flex-col overflow-hidden rounded-[26px] app-card">
+    <div className="relative flex flex-col overflow-hidden rounded-[8px] app-card">
       {/* Canvas Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#4a2b18]/18 bg-brand-100/60 px-3 py-2 text-xs">
         <div className="flex items-center gap-2 text-[#6f4a2c]">
@@ -151,7 +151,7 @@ export function FloorPlanCanvas({
           <button
             type="button"
             onClick={() => setZoom((z) => Math.max(0.35, Math.round((z - 0.15) * 100) / 100))}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg app-card text-[#5c3a22] hover:bg-brand-100/70"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] app-card text-[#5c3a22] hover:bg-brand-100/70"
             title="ซูมออก (Zoom out)"
           >
             <ZoomOut className="h-4 w-4" />
@@ -162,7 +162,7 @@ export function FloorPlanCanvas({
           <button
             type="button"
             onClick={() => setZoom((z) => Math.min(1.6, Math.round((z + 0.15) * 100) / 100))}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg app-card text-[#5c3a22] hover:bg-brand-100/70"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] app-card text-[#5c3a22] hover:bg-brand-100/70"
             title="ซูมเข้า (Zoom in)"
           >
             <ZoomIn className="h-4 w-4" />
@@ -170,7 +170,7 @@ export function FloorPlanCanvas({
           <button
             type="button"
             onClick={fitToScreen}
-            className="inline-flex h-8 items-center gap-1 rounded-lg app-card px-2.5 text-xs font-medium text-[#5c3a22] hover:bg-brand-100/70"
+            className="inline-flex h-8 items-center gap-1 rounded-[6px] app-card px-2.5 text-xs font-medium text-[#5c3a22] hover:bg-brand-100/70"
             title="พอดีหน้าจอ (Fit to screen)"
           >
             <Maximize2 className="h-3.5 w-3.5" />
@@ -251,7 +251,7 @@ export function FloorPlanCanvas({
                         height: dims.height,
                       }}
                       className={`relative flex flex-col items-center justify-center border-2 px-2 text-center shadow-sm transition ${
-                        table.shape === 'circle' ? 'rounded-full' : 'rounded-[26px]'
+                        table.shape === 'circle' ? 'rounded-full' : 'rounded-[8px]'
                       } ${
                         isSelectedTable
                           ? 'border-brand-600 bg-brand-50/90 ring-4 ring-brand-500/20'

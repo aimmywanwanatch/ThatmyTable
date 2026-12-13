@@ -15,14 +15,26 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <div className="relative min-h-screen text-[#4a2b18]">
-          {/* Soft clouds behind the page content */}
+          {/* Sticker artwork on the cream backdrop */}
           <div
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
           >
-            <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-white/60 blur-3xl" />
-            <div className="absolute -right-16 top-1/3 h-80 w-80 rounded-full bg-white/40 blur-3xl" />
-            <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-[#ffd24d]/35 blur-3xl" />
+            <img
+              src="/decor/study.png"
+              alt=""
+              className="decor-sticker absolute bottom-8 left-2 hidden w-40 -rotate-6 opacity-90 xl:block"
+            />
+            <img
+              src="/decor/sport.png"
+              alt=""
+              className="decor-sticker absolute top-24 right-2 hidden w-40 rotate-6 opacity-90 xl:block"
+            />
+            <img
+              src="/decor/night.png"
+              alt=""
+              className="decor-sticker absolute right-8 bottom-6 hidden w-24 rotate-3 opacity-80 lg:block"
+            />
           </div>
           <Navbar />
           <main>

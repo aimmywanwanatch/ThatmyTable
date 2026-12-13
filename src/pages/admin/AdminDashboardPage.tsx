@@ -274,7 +274,7 @@ export function AdminDashboardPage() {
           <button
             type="button"
             onClick={() => void loadRooms(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#4a2b18] bg-white px-3.5 py-2.5 text-sm font-bold text-[#4a2b18] shadow-[3px_3px_0_#4a2b18] transition hover:bg-brand-50 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-white px-3.5 py-2.5 text-sm font-bold text-[#4a2b18] shadow-[3px_3px_0_#4a2b18] transition hover:bg-brand-50 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             <span>รีเฟรช</span>
@@ -282,7 +282,7 @@ export function AdminDashboardPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+            className="inline-flex items-center gap-2 rounded-[8px] bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
           >
             <Plus className="h-4 w-4" />
             <span>สร้างห้องใหม่</span>
@@ -291,7 +291,7 @@ export function AdminDashboardPage() {
       </div>
 
       {error && (
-        <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="mb-5 rounded-[8px] border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
           {error}
         </div>
       )}
@@ -302,7 +302,7 @@ export function AdminDashboardPage() {
           <p className="text-sm">กำลังโหลดรายการห้อง...</p>
         </div>
       ) : rooms.length === 0 ? (
-        <div className="rounded-[26px] border border-dashed border-[#4a2b18] bg-white p-10 text-center">
+        <div className="rounded-[8px] border border-dashed border-[#4a2b18] bg-white p-10 text-center">
           <LayoutGrid className="mx-auto h-10 w-10 text-[#a98a70]" />
           <h2 className="mt-3 text-lg font-semibold text-[#4a2b18]">
             ยังไม่มีห้องจองที่นั่ง
@@ -313,7 +313,7 @@ export function AdminDashboardPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-[8px] bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
           >
             <Plus className="h-4 w-4" />
             <span>สร้างห้องแรก</span>
@@ -343,13 +343,13 @@ export function AdminDashboardPage() {
                         {room.room_name}
                       </h2>
                       <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center rounded-lg bg-brand-100/70 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-[#4a2b18]">
+                        <span className="inline-flex items-center rounded-[6px] bg-brand-100/70 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-[#4a2b18]">
                           {room.room_code}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleCopyCode(room)}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-xs font-medium text-brand-600 hover:bg-brand-50"
+                          className="inline-flex items-center gap-1 rounded-[6px] px-2 py-0.5 text-xs font-medium text-brand-600 hover:bg-brand-50"
                           title="คัดลอกลิงก์สำหรับผู้เรียน"
                         >
                           {copiedId === room.id ? (
@@ -368,14 +368,14 @@ export function AdminDashboardPage() {
                     </div>
 
                     <span
-                      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badge.badgeClass}`}
+                      className={`inline-flex shrink-0 items-center rounded-[6px] border px-2.5 py-0.5 text-xs font-semibold ${badge.badgeClass}`}
                     >
                       {badge.th}
                     </span>
                   </div>
 
                   {/* Capacity summary */}
-                  <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-brand-50/70 p-3 text-center">
+                  <div className="mt-4 grid grid-cols-3 gap-2 rounded-[8px] bg-brand-50/70 p-3 text-center">
                     <div>
                       <div className="text-[11px] text-[#8f6a4d]">ความจุที่นั่ง</div>
                       <div className="text-base font-bold text-[#4a2b18]">
@@ -398,7 +398,7 @@ export function AdminDashboardPage() {
 
                   {/* Schedule details */}
                   {(room.opens_at || room.closes_at) && (
-                    <div className="mt-3 space-y-1 rounded-xl border border-[#4a2b18]/12 bg-brand-50/70 px-3 py-2 text-xs text-[#6f4a2c]">
+                    <div className="mt-3 space-y-1 rounded-[8px] border border-[#4a2b18]/12 bg-brand-50/70 px-3 py-2 text-xs text-[#6f4a2c]">
                       <div className="flex items-center gap-1.5 font-medium text-[#5c3a22]">
                         <CalendarClock className="h-3.5 w-3.5 text-brand-500" />
                         <span>กำหนดเวลาอัตโนมัติ</span>
@@ -418,14 +418,14 @@ export function AdminDashboardPage() {
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       to={`/admin/rooms/${room.id}/layout`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition hover:bg-brand-100"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition hover:bg-brand-100"
                     >
                       <LayoutGrid className="h-3.5 w-3.5" />
                       <span>ออกแบบผังโต๊ะ</span>
                     </Link>
                     <Link
                       to={`/admin/rooms/${room.id}/bookings`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-100/70 px-3 py-2 text-xs font-semibold text-[#5c3a22] transition hover:bg-slate-200"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-brand-100/70 px-3 py-2 text-xs font-semibold text-[#5c3a22] transition hover:bg-slate-200"
                     >
                       <Users className="h-3.5 w-3.5" />
                       <span>รายชื่อผู้จอง</span>
@@ -437,7 +437,7 @@ export function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => handleToggleStatus(room, 'open')}
-                        className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                        className="inline-flex items-center gap-1 rounded-[6px] border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
                       >
                         <DoorOpen className="h-3.5 w-3.5" />
                         <span>{room.status === 'closed' ? 'เปิดรับจองอีกครั้ง' : 'เปิดให้จอง'}</span>
@@ -446,7 +446,7 @@ export function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => handleToggleStatus(room, 'closed')}
-                        className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                        className="inline-flex items-center gap-1 rounded-[6px] border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                       >
                         <DoorClosed className="h-3.5 w-3.5" />
                         <span>ปิดรับจองทันที</span>
@@ -457,7 +457,7 @@ export function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(room)}
-                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#6f4a2c] hover:bg-brand-100/70"
+                        className="inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1.5 text-xs font-medium text-[#6f4a2c] hover:bg-brand-100/70"
                         title="ตั้งค่าห้องและเวลาเปิด-ปิด"
                       >
                         <Settings2 className="h-3.5 w-3.5" />
@@ -466,7 +466,7 @@ export function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => handleDeleteRoom(room)}
-                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                        className="inline-flex items-center gap-1 rounded-[6px] px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50"
                         title="ลบห้อง"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -491,14 +491,14 @@ export function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#a98a70] hover:bg-brand-100/70 hover:text-[#6f4a2c]"
+                className="rounded-[6px] p-1.5 text-[#a98a70] hover:bg-brand-100/70 hover:text-[#6f4a2c]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {formError && (
-              <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+              <div className="mb-4 rounded-[8px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
                 {formError}
               </div>
             )}
@@ -515,7 +515,7 @@ export function AdminDashboardPage() {
                   value={form.room_name}
                   onChange={(e) => setForm({ ...form, room_name: e.target.value })}
                   placeholder="เช่น ห้องเรียน CS101 หรือ งานปฐมนิเทศ"
-                  className="w-full rounded-[14px] border-2 border-[#4a2b18] px-3 py-2 text-sm outline-none focus:border-brand-500"
+                  className="w-full rounded-[10px] border-2 border-[#4a2b18] px-3 py-2 text-sm outline-none focus:border-brand-500"
                 />
               </div>
 
@@ -535,12 +535,12 @@ export function AdminDashboardPage() {
                         room_code: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ''),
                       })
                     }
-                    className="w-full rounded-xl border-2 border-[#4a2b18] px-3 py-2 font-mono text-sm font-bold tracking-wider uppercase outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                    className="w-full rounded-[8px] border-2 border-[#4a2b18] px-3 py-2 font-mono text-sm font-bold tracking-wider uppercase outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                   />
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, room_code: generateRoomCode(6) })}
-                    className="shrink-0 rounded-xl border border-[#4a2b18]/18 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-100/70"
+                    className="shrink-0 rounded-[8px] border border-[#4a2b18]/18 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-100/70"
                   >
                     สุ่มใหม่
                   </button>
@@ -554,7 +554,7 @@ export function AdminDashboardPage() {
                 <select
                   value={form.status}
                   onChange={(e) => setForm({ ...form, status: e.target.value as RoomStatus })}
-                  className="w-full rounded-xl border-2 border-[#4a2b18] bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                  className="w-full rounded-[8px] border-2 border-[#4a2b18] bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                 >
                   <option value="draft">แบบร่าง (Draft — ยังไม่เปิดให้เข้า)</option>
                   <option value="open">เปิดจอง (Open)</option>
@@ -571,7 +571,7 @@ export function AdminDashboardPage() {
                     type="datetime-local"
                     value={form.opens_at}
                     onChange={(e) => setForm({ ...form, opens_at: e.target.value })}
-                    className="w-full rounded-xl border-2 border-[#4a2b18] px-3 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                    className="w-full rounded-[8px] border-2 border-[#4a2b18] px-3 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
                 <div>
@@ -582,7 +582,7 @@ export function AdminDashboardPage() {
                     type="datetime-local"
                     value={form.closes_at}
                     onChange={(e) => setForm({ ...form, closes_at: e.target.value })}
-                    className="w-full rounded-xl border-2 border-[#4a2b18] px-3 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                    className="w-full rounded-[8px] border-2 border-[#4a2b18] px-3 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
               </div>
@@ -591,14 +591,14 @@ export function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-[#4a2b18]/18 px-4 py-2 text-sm font-medium text-[#5c3a22] hover:bg-brand-50/70"
+                  className="rounded-[8px] border border-[#4a2b18]/18 px-4 py-2 text-sm font-medium text-[#5c3a22] hover:bg-brand-50/70"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-[8px] bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{form.id ? 'บันทึกการตั้งค่า' : 'สร้างห้อง'}</span>

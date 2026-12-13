@@ -42,17 +42,15 @@ export function StudentEntryPage() {
       <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
         {/* Intro panel */}
         <section className="app-hero relative overflow-hidden p-7 sm:p-10">
-          <div
+          <img
+            src="/decor/night.png"
+            alt=""
             aria-hidden="true"
-            className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/70 blur-2xl"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-[#ffd24d]/60 blur-3xl"
+            className="decor-sticker absolute top-2 right-2 hidden w-24 rotate-6 sm:block sm:w-32"
           />
 
           <div className="relative">
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#4a2b18] bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-brand-700 uppercase shadow-[2px_2px_0_#4a2b18]">
+            <span className="inline-flex items-center gap-1.5 rounded-[6px] border-2 border-[#4a2b18] bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-brand-700 uppercase shadow-[2px_2px_0_#4a2b18]">
               <Sparkles className="h-3.5 w-3.5" />
               Smart Seat Booking
             </span>
@@ -70,8 +68,8 @@ export function StudentEntryPage() {
             </p>
 
             <div className="mt-7 space-y-3">
-              <div className="flex items-center gap-3 rounded-[20px] border-[2.5px] border-[#4a2b18] bg-[#ffd9ea] p-3.5 shadow-[3px_3px_0_#4a2b18]">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border-2 border-[#4a2b18] bg-white text-[#4a2b18]">
+              <div className="flex items-center gap-3 rounded-[10px] border-[2.5px] border-[#4a2b18] bg-[#ffd9ea] p-3.5 shadow-[3px_3px_0_#4a2b18]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#4a2b18] bg-white text-[#4a2b18]">
                   <KeyboardIcon />
                 </div>
                 <div>
@@ -84,8 +82,8 @@ export function StudentEntryPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-[20px] border-[2.5px] border-[#4a2b18] bg-[#bfeee3] p-3.5 shadow-[3px_3px_0_#4a2b18]">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border-2 border-[#4a2b18] bg-white text-[#4a2b18]">
+              <div className="flex items-center gap-3 rounded-[10px] border-[2.5px] border-[#4a2b18] bg-[#bfeee3] p-3.5 shadow-[3px_3px_0_#4a2b18]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#4a2b18] bg-white text-[#4a2b18]">
                   <MousePointerClick className="h-5 w-5" />
                 </div>
                 <div>
@@ -98,8 +96,8 @@ export function StudentEntryPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-[20px] border-[2.5px] border-[#4a2b18] bg-[#ffe7a1] p-3.5 shadow-[3px_3px_0_#4a2b18]">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border-2 border-[#4a2b18] bg-white text-[#4a2b18]">
+              <div className="flex items-center gap-3 rounded-[10px] border-[2.5px] border-[#4a2b18] bg-[#ffe7a1] p-3.5 shadow-[3px_3px_0_#4a2b18]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#4a2b18] bg-white text-[#4a2b18]">
                   <Ticket className="h-5 w-5" />
                 </div>
                 <div>
@@ -118,7 +116,7 @@ export function StudentEntryPage() {
         {/* Join form panel */}
         <section className="app-panel flex flex-col justify-center p-6 sm:p-9">
           <div className="mb-6 text-center">
-            <div className="brand-gradient mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[22px] text-[#3f2410]">
+            <div className="brand-gradient mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[10px] text-[#3f2410]">
               <Armchair className="h-7 w-7" />
             </div>
             <h2 className="text-xl font-bold text-brand-950">
@@ -130,7 +128,7 @@ export function StudentEntryPage() {
           </div>
 
           {error && (
-            <div className="mb-4 rounded-[18px] border border-rose-200 bg-rose-50/90 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+            <div className="mb-4 rounded-[8px] border border-rose-200 bg-rose-50/90 px-3.5 py-2.5 text-xs font-medium text-rose-700">
               {error}
             </div>
           )}
@@ -160,7 +158,7 @@ export function StudentEntryPage() {
 
             <button
               type="submit"
-              className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[20px] px-5 py-3.5 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 active:scale-[0.99]"
+              className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[10px] px-5 py-3.5 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 active:scale-[0.99]"
             >
               <span>เข้าดูผังที่นั่ง</span>
               <ArrowRight className="h-4 w-4" />

@@ -207,7 +207,7 @@ export function AdminBookingsPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/admin"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[#4a2b18] bg-white shadow-[2px_2px_0_#4a2b18] text-brand-700 transition hover:bg-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border-2 border-[#4a2b18] bg-white shadow-[2px_2px_0_#4a2b18] text-brand-700 transition hover:bg-white"
             title="กลับแดชบอร์ด"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -215,11 +215,11 @@ export function AdminBookingsPage() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-xl font-bold text-brand-950">{room.room_name}</h1>
-              <span className="rounded-lg bg-brand-100/70 px-2 py-0.5 font-mono text-xs font-bold text-[#5c3a22]">
+              <span className="rounded-[6px] bg-brand-100/70 px-2 py-0.5 font-mono text-xs font-bold text-[#5c3a22]">
                 {room.room_code}
               </span>
               <span
-                className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badge.badgeClass}`}
+                className={`rounded-[6px] border px-2.5 py-0.5 text-xs font-semibold ${badge.badgeClass}`}
               >
                 {badge.th}
               </span>
@@ -234,14 +234,14 @@ export function AdminBookingsPage() {
           <button
             type="button"
             onClick={() => void loadData(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl app-card px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-[8px] app-card px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70 sm:text-sm"
           >
             <RefreshCw className="h-4 w-4" />
             <span>รีเฟรช</span>
           </button>
           <Link
             to={`/admin/rooms/${room.id}/layout`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-[8px] bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700 sm:text-sm"
           >
             <LayoutGrid className="h-4 w-4" />
             <span>แก้ไขผังโต๊ะ</span>
@@ -251,28 +251,28 @@ export function AdminBookingsPage() {
 
       {/* Capacity summary cards */}
       <div className="mb-5 grid grid-cols-3 gap-3 sm:gap-4">
-        <div className="rounded-[26px] app-card p-4">
+        <div className="rounded-[8px] app-card p-4">
           <div className="text-xs text-[#8f6a4d]">ที่นั่งที่เปิดใช้งาน</div>
           <div className="mt-1 text-2xl font-bold text-[#4a2b18]">{enabledSeatsCount}</div>
         </div>
-        <div className="brand-gradient rounded-[26px] p-4 text-[#3f2410]">
+        <div className="brand-gradient rounded-[8px] p-4 text-[#3f2410]">
           <div className="text-xs text-white/75">จองแล้ว (Active)</div>
           <div className="mt-1 text-2xl font-bold">{activeCount}</div>
         </div>
-        <div className="rounded-[26px] app-card p-4">
+        <div className="rounded-[8px] app-card p-4">
           <div className="text-xs text-[#8f6a4d]">คงเหลือว่าง</div>
           <div className="mt-1 text-2xl font-bold text-emerald-600">{remaining}</div>
         </div>
       </div>
 
       {error && (
-        <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700 sm:text-sm">
+        <div className="mb-4 rounded-[8px] border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700 sm:text-sm">
           {error}
         </div>
       )}
 
       {/* Search & filter */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[26px] app-card p-3.5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[8px] app-card p-3.5">
         <div className="relative min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a70]" />
           <input
@@ -284,13 +284,13 @@ export function AdminBookingsPage() {
           />
         </div>
 
-        <div className="flex items-center gap-1 rounded-xl bg-brand-100/70 p-1 text-xs font-semibold">
+        <div className="flex items-center gap-1 rounded-[8px] bg-brand-100/70 p-1 text-xs font-semibold">
           {(['active', 'cancelled', 'all'] as const).map((f) => (
             <button
               key={f}
               type="button"
               onClick={() => setStatusFilter(f)}
-              className={`rounded-lg px-3 py-1.5 transition ${
+              className={`rounded-[6px] px-3 py-1.5 transition ${
                 statusFilter === f
                   ? 'bg-white text-[#4a2b18] shadow-xs'
                   : 'text-[#6f4a2c] hover:text-[#4a2b18]'
@@ -307,7 +307,7 @@ export function AdminBookingsPage() {
       </div>
 
       {/* Bookings Table */}
-      <div className="overflow-hidden rounded-[26px] app-card">
+      <div className="overflow-hidden rounded-[8px] app-card">
         {filtered.length === 0 ? (
           <div className="p-10 text-center text-sm text-[#8f6a4d]">
             ไม่พบรายการจองที่ตรงกับเงื่อนไข
@@ -338,12 +338,12 @@ export function AdminBookingsPage() {
                     </td>
                     <td className="px-4 py-3">
                       {b.status === 'active' ? (
-                        <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                        <span className="inline-flex rounded-[6px] border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                           จองสำเร็จ
                         </span>
                       ) : (
                         <div className="space-y-0.5">
-                          <span className="inline-flex rounded-full border border-[#4a2b18]/18 bg-brand-100/70 px-2.5 py-0.5 text-xs font-semibold text-[#6f4a2c]">
+                          <span className="inline-flex rounded-[6px] border border-[#4a2b18]/18 bg-brand-100/70 px-2.5 py-0.5 text-xs font-semibold text-[#6f4a2c]">
                             ยกเลิกแล้ว ({b.cancelled_by === 'admin' ? 'Admin' : 'ผู้เรียน'})
                           </span>
                           {b.cancelled_at && (
@@ -363,7 +363,7 @@ export function AdminBookingsPage() {
                           type="button"
                           disabled={cancellingId === b.id}
                           onClick={() => handleAdminCancel(b)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-60"
+                          className="inline-flex items-center gap-1 rounded-[6px] border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-60"
                         >
                           {cancellingId === b.id ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />

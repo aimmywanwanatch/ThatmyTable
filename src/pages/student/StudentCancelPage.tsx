@@ -149,7 +149,7 @@ export function StudentCancelPage() {
           <button
             type="submit"
             disabled={loading}
-            className="brand-gradient flex w-full items-center justify-center gap-1.5 rounded-[18px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 disabled:opacity-60"
+            className="brand-gradient flex w-full items-center justify-center gap-1.5 rounded-[8px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 disabled:opacity-60"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -161,13 +161,13 @@ export function StudentCancelPage() {
         </form>
 
         {error && (
-          <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+          <div className="mt-4 rounded-[8px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
             {error}
           </div>
         )}
 
         {cancelledDone && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs font-semibold text-emerald-800">
+          <div className="mt-4 flex items-center gap-2 rounded-[8px] border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs font-semibold text-emerald-800">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
             <span>ยกเลิกการจองสำเร็จแล้ว ที่นั่งถูกคืนสู่สถานะว่างเรียบร้อย</span>
           </div>
@@ -175,7 +175,7 @@ export function StudentCancelPage() {
 
         {booking && (
           <div className="mt-6 space-y-4 border-t border-[#4a2b18]/12 pt-5">
-            <div className="space-y-2.5 rounded-[26px] bg-brand-50/70 p-4 text-sm">
+            <div className="space-y-2.5 rounded-[8px] bg-brand-50/70 p-4 text-sm">
               <div className="flex justify-between gap-2">
                 <span className="text-[#8f6a4d]">ห้อง</span>
                 <span className="font-semibold text-[#4a2b18]">
@@ -197,7 +197,7 @@ export function StudentCancelPage() {
               <div className="flex justify-between gap-2">
                 <span className="text-[#8f6a4d]">สถานะ</span>
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                  className={`rounded-[6px] px-2.5 py-0.5 text-xs font-semibold ${
                     booking.status === 'active'
                       ? 'bg-emerald-100 text-emerald-800'
                       : 'bg-slate-200 text-[#5c3a22]'
@@ -219,13 +219,13 @@ export function StudentCancelPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmStep(true)}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-[8px] border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100"
                 >
                   <Trash2 className="h-4 w-4" />
                   <span>ขอยกเลิกการจองนี้</span>
                 </button>
               ) : (
-                <div className="rounded-[26px] border border-rose-200 bg-rose-50 p-4">
+                <div className="rounded-[8px] border border-rose-200 bg-rose-50 p-4">
                   <p className="text-xs font-semibold text-rose-900">
                     ยืนยันการยกเลิกที่นั่ง {booking.table_name} ที่นั่ง {booking.seat_number} ใช่หรือไม่?
                   </p>
@@ -234,7 +234,7 @@ export function StudentCancelPage() {
                       type="button"
                       disabled={cancelling}
                       onClick={handleConfirmCancel}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-[8px] bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
                     >
                       {cancelling && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                       <span>ยืนยันยกเลิก</span>
@@ -242,7 +242,7 @@ export function StudentCancelPage() {
                     <button
                       type="button"
                       onClick={() => setConfirmStep(false)}
-                      className="rounded-xl app-card px-3.5 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70"
+                      className="rounded-[8px] app-card px-3.5 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70"
                     >
                       ยกเลิกคำสั่ง
                     </button>
@@ -252,7 +252,7 @@ export function StudentCancelPage() {
             ) : (
               <Link
                 to={`/room/${encodeURIComponent(booking.room_code)}`}
-                className="brand-gradient flex w-full items-center justify-center gap-1.5 rounded-[18px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110"
+                className="brand-gradient flex w-full items-center justify-center gap-1.5 rounded-[8px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110"
               >
                 <span>กลับไปยังห้อง {booking.room_code}</span>
               </Link>

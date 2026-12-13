@@ -74,10 +74,10 @@ export function AdminLoginPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-72px)] max-w-md flex-col justify-center px-4 py-10">
+    <div className="relative mx-auto flex min-h-[calc(100vh-72px)] max-w-md flex-col justify-center px-4 py-10">
       <div className="app-panel p-6 sm:p-8">
         <div className="mb-6 text-center">
-          <div className="brand-gradient mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[22px] text-[#3f2410]">
+          <div className="brand-gradient mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[10px] text-[#3f2410]">
             <ShieldCheck className="h-7 w-7" />
           </div>
           <h1 className="text-xl font-bold text-brand-950">
@@ -90,14 +90,14 @@ export function AdminLoginPage() {
           </p>
         </div>
 
-        <div className="mb-5 grid grid-cols-2 rounded-full bg-brand-100/70 p-1 text-xs font-medium">
+        <div className="mb-5 grid grid-cols-2 rounded-[8px] bg-brand-100/70 p-1 text-xs font-medium">
           <button
             type="button"
             onClick={() => {
               setMode('login')
               setError(null)
             }}
-            className={`rounded-full py-2 transition ${
+            className={`rounded-[6px] py-2 transition ${
               mode === 'login'
                 ? 'bg-white text-[#4a2b18] shadow-sm'
                 : 'text-[#6f4a2c] hover:text-[#4a2b18]'
@@ -111,7 +111,7 @@ export function AdminLoginPage() {
               setMode('signup')
               setError(null)
             }}
-            className={`rounded-full py-2 transition ${
+            className={`rounded-[6px] py-2 transition ${
               mode === 'signup'
                 ? 'bg-white text-[#4a2b18] shadow-sm'
                 : 'text-[#6f4a2c] hover:text-[#4a2b18]'
@@ -122,13 +122,13 @@ export function AdminLoginPage() {
         </div>
 
         {error && (
-          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+          <div className="mb-4 rounded-[8px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
             {error}
           </div>
         )}
 
         {notice && (
-          <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-700">
+          <div className="mb-4 rounded-[8px] border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-700">
             {notice}
           </div>
         )}
@@ -181,7 +181,7 @@ export function AdminLoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[18px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[8px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />

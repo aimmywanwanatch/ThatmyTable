@@ -386,8 +386,8 @@ export function StudentRoomPage() {
   if (accessError || !room) {
     return (
       <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-10">
-        <div className="rounded-[32px] app-card p-6 text-center sm:p-8">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[26px] bg-rose-50 text-rose-600">
+        <div className="rounded-[10px] app-card p-6 text-center sm:p-8">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[8px] bg-rose-50 text-rose-600">
             <ShieldAlert className="h-6 w-6" />
           </div>
           <h1 className="text-lg font-bold text-[#4a2b18]">
@@ -397,7 +397,7 @@ export function StudentRoomPage() {
             {accessError?.message}
           </p>
           {accessError?.opens_at && (
-            <p className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800">
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-[8px] bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800">
               <Clock className="h-3.5 w-3.5" />
               <span>จะเปิดจองเวลา: {formatThaiDateTime(accessError.opens_at)}</span>
             </p>
@@ -405,7 +405,7 @@ export function StudentRoomPage() {
           <div className="mt-6 flex flex-col gap-2">
             <Link
               to="/"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+              className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>กลับไปกรอกรหัสห้องใหม่</span>
@@ -416,7 +416,7 @@ export function StudentRoomPage() {
                 setLoading(true)
                 fetchLayout()
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#4a2b18]/18 px-4 py-2 text-xs font-semibold text-[#6f4a2c] hover:bg-brand-50/70"
+              className="inline-flex items-center justify-center gap-1.5 rounded-[8px] border border-[#4a2b18]/18 px-4 py-2 text-xs font-semibold text-[#6f4a2c] hover:bg-brand-50/70"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>ลองตรวจสอบอีกครั้ง</span>
@@ -435,9 +435,9 @@ export function StudentRoomPage() {
 
     return (
       <div className="mx-auto max-w-xl px-4 py-8 sm:py-12">
-        <div className="rounded-[32px] border border-emerald-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="rounded-[10px] border border-emerald-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="mb-5 text-center">
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-[26px] bg-emerald-50 text-emerald-600">
+            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-[8px] bg-emerald-50 text-emerald-600">
               <CheckCircle2 className="h-8 w-8" />
             </div>
             <h1 className="text-xl font-bold text-[#4a2b18]">
@@ -448,7 +448,7 @@ export function StudentRoomPage() {
             </p>
           </div>
 
-          <div className="space-y-3 rounded-[26px] bg-brand-50/70 p-4 text-sm">
+          <div className="space-y-3 rounded-[8px] bg-brand-50/70 p-4 text-sm">
             <div className="flex justify-between gap-2">
               <span className="text-[#8f6a4d]">ห้อง (Room)</span>
               <span className="font-semibold text-[#4a2b18]">
@@ -476,7 +476,7 @@ export function StudentRoomPage() {
           </div>
 
           {confirmation.cancellation_token && (
-            <div className="mt-5 rounded-[26px] border border-amber-200 bg-amber-50/70 p-4">
+            <div className="mt-5 rounded-[8px] border border-amber-200 bg-amber-50/70 p-4">
               <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
                 <KeyRound className="h-4 w-4 text-amber-700" />
                 <span>รหัสสำหรับยกเลิกการจอง (Private Cancellation Token)</span>
@@ -486,7 +486,7 @@ export function StudentRoomPage() {
               </p>
 
               <div className="mt-2.5 flex items-center gap-2">
-                <code className="flex-1 overflow-x-auto rounded-xl border border-amber-200 bg-white px-3 py-2 font-mono text-xs font-semibold text-[#4a2b18]">
+                <code className="flex-1 overflow-x-auto rounded-[8px] border border-amber-200 bg-white px-3 py-2 font-mono text-xs font-semibold text-[#4a2b18]">
                   {confirmation.cancellation_token}
                 </code>
                 <button
@@ -498,7 +498,7 @@ export function StudentRoomPage() {
                     setCopiedToken(true)
                     setTimeout(() => setCopiedToken(false), 2000)
                   }}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-[8px] border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100"
                 >
                   {copiedToken ? (
                     <>
@@ -536,7 +536,7 @@ export function StudentRoomPage() {
           )}
 
           {bookingError && (
-            <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+            <div className="mt-4 rounded-[8px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
               {bookingError}
             </div>
           )}
@@ -556,7 +556,7 @@ export function StudentRoomPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmCancelStep(true)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>ยกเลิกการจองของฉัน</span>
@@ -564,7 +564,7 @@ export function StudentRoomPage() {
                 )}
               </div>
             ) : (
-              <div className="rounded-[26px] border border-rose-200 bg-rose-50 p-4">
+              <div className="rounded-[8px] border border-rose-200 bg-rose-50 p-4">
                 <p className="text-xs font-semibold text-rose-900">
                   ยืนยันการยกเลิกที่นั่ง {confirmation.table_name} ที่นั่ง{' '}
                   {confirmation.seat_number} ใช่หรือไม่?
@@ -574,7 +574,7 @@ export function StudentRoomPage() {
                     type="button"
                     disabled={cancelling}
                     onClick={handleStudentCancel}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-[8px] bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
                   >
                     {cancelling && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                     <span>ยืนยันยกเลิกการจอง</span>
@@ -582,7 +582,7 @@ export function StudentRoomPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmCancelStep(false)}
-                    className="rounded-xl app-card px-3.5 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70"
+                    className="rounded-[8px] app-card px-3.5 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70"
                   >
                     เก็บการจองไว้
                   </button>
@@ -602,7 +602,7 @@ export function StudentRoomPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[#4a2b18] bg-white shadow-[2px_2px_0_#4a2b18] text-brand-700 transition hover:bg-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border-2 border-[#4a2b18] bg-white shadow-[2px_2px_0_#4a2b18] text-brand-700 transition hover:bg-white"
             title="เปลี่ยนห้อง"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -612,10 +612,10 @@ export function StudentRoomPage() {
               <h1 className="text-lg font-bold text-brand-950 sm:text-xl">
                 {room.room_name}
               </h1>
-              <span className="rounded-lg bg-brand-100/70 px-2 py-0.5 font-mono text-xs font-bold text-[#5c3a22]">
+              <span className="rounded-[6px] bg-brand-100/70 px-2 py-0.5 font-mono text-xs font-bold text-[#5c3a22]">
                 {room.room_code}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+              <span className="inline-flex items-center gap-1 rounded-[6px] border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                 <span>ว่าง {summary.available} / {summary.enabled} ที่นั่ง</span>
               </span>
@@ -632,7 +632,7 @@ export function StudentRoomPage() {
         <button
           type="button"
           onClick={fetchLayout}
-          className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#4a2b18] bg-white shadow-[2px_2px_0_#4a2b18] px-3.5 py-2 text-xs font-semibold text-brand-700 transition hover:bg-white"
+          className="inline-flex items-center gap-1.5 rounded-[6px] border-2 border-[#4a2b18] bg-white shadow-[2px_2px_0_#4a2b18] px-3.5 py-2 text-xs font-semibold text-brand-700 transition hover:bg-white"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           <span>อัปเดตสถานะ</span>
@@ -640,12 +640,12 @@ export function StudentRoomPage() {
       </div>
 
       {/* Legend */}
-      <div className="mb-4 rounded-[22px] app-card p-3">
+      <div className="mb-4 rounded-[10px] app-card p-3">
         <SeatStatusLegend showSelected />
       </div>
 
       {realtimeNotice && (
-        <div className="mb-4 flex items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-xs font-medium text-brand-800 sm:text-sm">
+        <div className="mb-4 flex items-center gap-2 rounded-[8px] border border-brand-200 bg-brand-50 px-4 py-3 text-xs font-medium text-brand-800 sm:text-sm">
           <AlertCircle className="h-4 w-4 shrink-0 text-brand-600" />
           <span>{realtimeNotice}</span>
         </div>
@@ -666,12 +666,12 @@ export function StudentRoomPage() {
           </h2>
 
           {!selectedSeat ? (
-            <div className="mt-4 rounded-[22px] border border-dashed border-brand-200 bg-brand-50/70 p-5 text-center text-xs leading-relaxed text-brand-900/60">
+            <div className="mt-4 rounded-[10px] border border-dashed border-brand-200 bg-brand-50/70 p-5 text-center text-xs leading-relaxed text-brand-900/60">
               กรุณาแตะเลือกที่นั่งสีเขียว (ว่าง) บนผังด้านซ้ายเพื่อทำการจอง
             </div>
           ) : (
             <form onSubmit={handleSubmitBooking} className="mt-4 space-y-4">
-              <div className="rounded-[22px] border border-brand-200 bg-gradient-to-br from-brand-50 to-brand-100/70 p-3.5">
+              <div className="rounded-[10px] border border-brand-200 bg-gradient-to-br from-brand-50 to-brand-100/70 p-3.5">
                 <div className="text-[11px] font-medium text-brand-700">
                   ที่นั่งที่เลือกอยู่
                 </div>
@@ -681,7 +681,7 @@ export function StudentRoomPage() {
               </div>
 
               {bookingError && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+                <div className="rounded-[8px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
                   {bookingError}
                 </div>
               )}
@@ -711,7 +711,7 @@ export function StudentRoomPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[20px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+                className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[10px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
