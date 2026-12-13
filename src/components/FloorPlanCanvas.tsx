@@ -16,6 +16,8 @@ import {
   ZoomOut,
 } from 'lucide-react'
 import {
+  FRONT_BOARD_GAP,
+  FRONT_BOARD_HEIGHT,
   getLayoutBounds,
   getSeatPositions,
   getTableDimensions,
@@ -215,6 +217,25 @@ export function FloorPlanCanvas({
               }}
               className="relative"
             >
+              {/* Front-of-room board */}
+              <div
+                style={{
+                  left: bounds.width / 2,
+                  top: FRONT_BOARD_GAP,
+                  width: Math.max(240, Math.min(640, bounds.width - 96)),
+                  height: FRONT_BOARD_HEIGHT,
+                  transform: 'translateX(-50%)',
+                }}
+                className="pointer-events-none absolute flex items-center justify-center rounded-[6px] border-4 border-[#4a2b18] bg-[#33544a] text-[#f5efe0] shadow-[0_4px_0_rgba(74,43,24,0.35)]"
+              >
+                <span className="text-xs font-bold sm:text-sm">
+                  กระดาน (หน้าห้อง)
+                </span>
+                <span className="absolute right-2 top-1 text-[9px] font-semibold tracking-widest text-[#cdd9cf]">
+                  ด้านหน้า
+                </span>
+              </div>
+
               {tables.map((table) => {
                 const dims = getTableDimensions(table.shape, table.seat_count)
                 const seatCoords = getSeatPositions(table.shape, table.seat_count)

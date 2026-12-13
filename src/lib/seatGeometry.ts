@@ -19,6 +19,10 @@ export const CANVAS_DEFAULT_WIDTH = 1100
 export const CANVAS_DEFAULT_HEIGHT = 720
 export const SEAT_DIAMETER = 34
 
+/** Front-of-room board (กระดานหน้าห้อง) drawn above every table. */
+export const FRONT_BOARD_HEIGHT = 54
+export const FRONT_BOARD_GAP = 24
+
 /**
  * Compute consistent visual dimensions for a table based on its shape and seat count.
  */
@@ -197,8 +201,10 @@ export function getLayoutBounds(
   }
 
   const padding = 48
+  // Reserve vertical space above the tables for the front-of-room board
+  const frontBoardSpace = FRONT_BOARD_HEIGHT + FRONT_BOARD_GAP * 2
   const finalMinX = Math.min(0, Math.floor(minX - padding))
-  const finalMinY = Math.min(0, Math.floor(minY - padding))
+  const finalMinY = Math.min(0, Math.floor(minY - padding)) - frontBoardSpace
   const finalMaxX = Math.max(CANVAS_DEFAULT_WIDTH, Math.ceil(maxX + padding))
   const finalMaxY = Math.max(CANVAS_DEFAULT_HEIGHT, Math.ceil(maxY + padding))
 
