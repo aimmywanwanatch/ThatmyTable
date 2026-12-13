@@ -69,7 +69,7 @@ export function StudentEntryPage() {
                   <div className="text-sm font-semibold text-brand-950">
                     1. กรอกรหัสห้อง
                   </div>
-                  <div className="text-[11px] text-brand-900/60">
+                  <div className="text-xs font-medium text-[#4a2b18]">
                     รับรหัสได้จากผู้สอนหรือผู้จัดงาน
                   </div>
                 </div>
@@ -83,7 +83,7 @@ export function StudentEntryPage() {
                   <div className="text-sm font-semibold text-brand-950">
                     2. แตะที่นั่งสีเขียว
                   </div>
-                  <div className="text-[11px] text-brand-900/60">
+                  <div className="text-xs font-medium text-[#4a2b18]">
                     ที่นั่งว่างจะแสดงบนผังห้องแบบเรียลไทม์
                   </div>
                 </div>
@@ -97,7 +97,7 @@ export function StudentEntryPage() {
                   <div className="text-sm font-semibold text-brand-950">
                     3. รับรหัสยกเลิกการจอง
                   </div>
-                  <div className="text-[11px] text-brand-900/60">
+                  <div className="text-xs font-medium text-[#4a2b18]">
                     เก็บไว้ใช้ยกเลิกที่นั่งของคุณภายหลัง
                   </div>
                 </div>
@@ -161,7 +161,7 @@ export function StudentEntryPage() {
           <div className="mt-6 flex flex-col gap-2.5 border-t-2 border-[#4a2b18]/15 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
             <Link
               to="/cancel"
-              className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#8a3410] hover:underline"
             >
               <KeyRound className="h-3.5 w-3.5" />
               <span>ตรวจสอบ / ยกเลิกการจอง</span>
@@ -176,7 +176,7 @@ export function StudentEntryPage() {
             </Link>
           </div>
 
-          <div className="mt-5 flex items-center justify-center gap-4 text-[11px] text-brand-900/50">
+          <div className="mt-5 flex items-center justify-center gap-4 text-xs font-medium text-[#5c3a22]">
             <span className="inline-flex items-center gap-1">
               <Users className="h-3.5 w-3.5" /> จองได้หลายคนพร้อมกัน
             </span>
