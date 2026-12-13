@@ -97,7 +97,8 @@ export function getSeatPositions(
   const offsetLeftRight = dims.width / 2 + 24
 
   if (count === 1) {
-    return [{ seatNumber: 1, x: 0, y: -offsetTopBottom }]
+    // Single seat sits behind the table (below it, away from the front board)
+    return [{ seatNumber: 1, x: 0, y: offsetTopBottom }]
   }
 
   if (count < 6) {
