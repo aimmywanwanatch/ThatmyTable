@@ -103,8 +103,8 @@ export function getSeatPositions(
   const offsetLeftRight = dims.width / 2 + 24
 
   if (count === 1) {
-    // Single seat sits above the table, as in the reference layout
-    return [{ seatNumber: 1, x: 0, y: -offsetTopBottom }]
+    // Single seat sits below the table
+    return [{ seatNumber: 1, x: 0, y: offsetTopBottom }]
   }
 
   if (count < 6) {
