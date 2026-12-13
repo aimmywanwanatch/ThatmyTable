@@ -42,13 +42,6 @@ export function StudentEntryPage() {
       <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
         {/* Intro panel */}
         <section className="app-hero relative overflow-hidden p-7 sm:p-10">
-          <img
-            src="/decor/night.png"
-            alt=""
-            aria-hidden="true"
-            className="decor-sticker absolute top-2 right-2 hidden w-24 rotate-6 sm:block sm:w-32"
-          />
-
           <div className="relative">
             <span className="inline-flex items-center gap-1.5 rounded-[6px] border-2 border-[#4a2b18] bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-brand-700 uppercase shadow-[2px_2px_0_#4a2b18]">
               <Sparkles className="h-3.5 w-3.5" />
