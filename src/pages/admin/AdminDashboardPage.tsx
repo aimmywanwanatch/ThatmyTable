@@ -483,7 +483,7 @@ export function AdminDashboardPage() {
       {/* Create / Edit Room Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b1608]/45 p-4 backdrop-blur-xs">
-          <div className="app-panel w-full max-w-lg p-6">
+          <div className="app-panel max-h-[90vh] w-full max-w-lg overflow-y-auto p-4 sm:p-6">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-[#4a2b18]">
                 {form.id ? 'ตั้งค่าห้อง (Edit Room)' : 'สร้างห้องใหม่ (Create Room)'}
@@ -528,6 +528,7 @@ export function AdminDashboardPage() {
                     type="text"
                     required
                     maxLength={24}
+                    min-w-0
                     value={form.room_code}
                     onChange={(e) =>
                       setForm({
@@ -562,8 +563,8 @@ export function AdminDashboardPage() {
                 </select>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="min-w-0">
                   <label className="mb-1 block text-xs font-semibold text-[#5c3a22]">
                     เวลาเปิดอัตโนมัติ (ไม่บังคับ)
                   </label>
@@ -571,10 +572,10 @@ export function AdminDashboardPage() {
                     type="datetime-local"
                     value={form.opens_at}
                     onChange={(e) => setForm({ ...form, opens_at: e.target.value })}
-                    className="w-full rounded-[8px] border-2 border-[#4a2b18] px-3 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                    className="block w-full min-w-0 max-w-full rounded-[8px] border-2 border-[#4a2b18] px-2 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="mb-1 block text-xs font-semibold text-[#5c3a22]">
                     เวลาปิดอัตโนมัติ (ไม่บังคับ)
                   </label>
@@ -582,7 +583,7 @@ export function AdminDashboardPage() {
                     type="datetime-local"
                     value={form.closes_at}
                     onChange={(e) => setForm({ ...form, closes_at: e.target.value })}
-                    className="w-full rounded-[8px] border-2 border-[#4a2b18] px-3 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                    className="block w-full min-w-0 max-w-full rounded-[8px] border-2 border-[#4a2b18] px-2 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
               </div>
