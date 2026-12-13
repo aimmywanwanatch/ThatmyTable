@@ -234,14 +234,14 @@ export function AdminBookingsPage() {
           <button
             type="button"
             onClick={() => void loadData(true)}
-            className="inline-flex items-center gap-1.5 rounded-[8px] app-card px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-white px-3 py-2 text-xs font-semibold text-[#5c3a22] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-50/70 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none sm:text-sm"
           >
             <RefreshCw className="h-4 w-4" />
             <span>รีเฟรช</span>
           </button>
           <Link
             to={`/admin/rooms/${room.id}/layout`}
-            className="inline-flex items-center gap-1.5 rounded-[8px] bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-[8px] brand-gradient px-3.5 py-2 text-xs font-bold text-[#3f2410] hover:brightness-105 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none sm:text-sm"
           >
             <LayoutGrid className="h-4 w-4" />
             <span>แก้ไขผังโต๊ะ</span>
@@ -256,7 +256,7 @@ export function AdminBookingsPage() {
           <div className="mt-1 text-2xl font-bold text-[#4a2b18]">{enabledSeatsCount}</div>
         </div>
         <div className="brand-gradient rounded-[8px] p-4 text-[#3f2410]">
-          <div className="text-xs text-white/75">จองแล้ว (Active)</div>
+          <div className="text-xs text-[#3f2410]/70">จองแล้ว (Active)</div>
           <div className="mt-1 text-2xl font-bold">{activeCount}</div>
         </div>
         <div className="rounded-[8px] app-card p-4">

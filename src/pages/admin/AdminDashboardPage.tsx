@@ -282,7 +282,7 @@ export function AdminDashboardPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 rounded-[8px] bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+            className="inline-flex items-center gap-2 rounded-[8px] brand-gradient px-4 py-2.5 text-sm font-bold text-[#3f2410] transition hover:brightness-105 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
           >
             <Plus className="h-4 w-4" />
             <span>สร้างห้องใหม่</span>
@@ -302,7 +302,7 @@ export function AdminDashboardPage() {
           <p className="text-sm">กำลังโหลดรายการห้อง...</p>
         </div>
       ) : rooms.length === 0 ? (
-        <div className="rounded-[8px] border border-dashed border-[#4a2b18] bg-white p-10 text-center">
+        <div className="rounded-[8px] border-2 border-dashed border-[#4a2b18]/40 bg-white p-10 text-center">
           <LayoutGrid className="mx-auto h-10 w-10 text-[#a98a70]" />
           <h2 className="mt-3 text-lg font-semibold text-[#4a2b18]">
             ยังไม่มีห้องจองที่นั่ง
@@ -313,7 +313,7 @@ export function AdminDashboardPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="mt-5 inline-flex items-center gap-2 rounded-[8px] bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-[8px] brand-gradient px-4 py-2.5 text-sm font-bold text-[#3f2410] hover:brightness-105 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
           >
             <Plus className="h-4 w-4" />
             <span>สร้างห้องแรก</span>
@@ -425,7 +425,7 @@ export function AdminDashboardPage() {
                     </Link>
                     <Link
                       to={`/admin/rooms/${room.id}/bookings`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-brand-100/70 px-3 py-2 text-xs font-semibold text-[#5c3a22] transition hover:bg-slate-200"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-brand-100/70 px-3 py-2 text-xs font-semibold text-[#5c3a22] transition hover:bg-brand-200/60"
                     >
                       <Users className="h-3.5 w-3.5" />
                       <span>รายชื่อผู้จอง</span>
@@ -515,7 +515,7 @@ export function AdminDashboardPage() {
                   value={form.room_name}
                   onChange={(e) => setForm({ ...form, room_name: e.target.value })}
                   placeholder="เช่น ห้องเรียน CS101 หรือ งานปฐมนิเทศ"
-                  className="w-full rounded-[10px] border-2 border-[#4a2b18] px-3 py-2 text-sm outline-none focus:border-brand-500"
+                  className="w-full rounded-[8px] border-2 border-[#4a2b18] px-3 py-2 text-sm outline-none focus:border-brand-500"
                 />
               </div>
 
@@ -540,7 +540,7 @@ export function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, room_code: generateRoomCode(6) })}
-                    className="shrink-0 rounded-[8px] border border-[#4a2b18]/18 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-100/70"
+                    className="shrink-0 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-100/70"
                   >
                     สุ่มใหม่
                   </button>
@@ -591,14 +591,14 @@ export function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-[8px] border border-[#4a2b18]/18 px-4 py-2 text-sm font-medium text-[#5c3a22] hover:bg-brand-50/70"
+                  className="rounded-[8px] border-2 border-[#4a2b18] px-4 py-2 text-sm font-semibold text-[#5c3a22] hover:bg-brand-50/70"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-[8px] bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-[8px] brand-gradient px-4 py-2 text-sm font-bold text-[#3f2410] hover:brightness-105 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{form.id ? 'บันทึกการตั้งค่า' : 'สร้างห้อง'}</span>

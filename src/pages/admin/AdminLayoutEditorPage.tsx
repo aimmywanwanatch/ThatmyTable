@@ -344,7 +344,7 @@ export function AdminLayoutEditorPage() {
                 {room.room_code}
               </span>
               {dirty && (
-                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                <span className="rounded-[6px] bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
                   ยังไม่บันทึก
                 </span>
               )}
@@ -358,7 +358,7 @@ export function AdminLayoutEditorPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to={`/admin/rooms/${room.id}/bookings`}
-            className="inline-flex items-center gap-1.5 rounded-[8px] app-card px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-white px-3 py-2 text-xs font-semibold text-[#5c3a22] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-50/70 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none sm:text-sm"
           >
             <Users className="h-4 w-4" />
             <span>จัดการผู้จอง</span>
@@ -367,10 +367,10 @@ export function AdminLayoutEditorPage() {
           <button
             type="button"
             onClick={() => setPreviewMode((p) => !p)}
-            className={`inline-flex items-center gap-1.5 rounded-[8px] border px-3 py-2 text-xs font-semibold transition sm:text-sm ${
+            className={`inline-flex items-center gap-1.5 rounded-[8px] border-2 px-3 py-2 text-xs font-semibold transition sm:text-sm ${
               previewMode
-                ? 'border-brand-300 bg-brand-50 text-brand-700'
-                : 'border-[#4a2b18]/18 bg-white text-[#5c3a22] hover:bg-brand-50/70'
+                ? 'border-[#4a2b18] bg-[#ffd24d] text-[#4a2b18] shadow-[2px_2px_0_#4a2b18]'
+                : 'border-[#4a2b18] bg-white text-[#5c3a22] shadow-[2px_2px_0_#4a2b18] hover:bg-brand-50/70'
             }`}
           >
             {previewMode ? (
@@ -390,7 +390,7 @@ export function AdminLayoutEditorPage() {
             type="button"
             onClick={handleSaveLayout}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-[8px] bg-brand-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-60 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-[8px] brand-gradient px-4 py-2 text-xs font-bold text-[#3f2410] transition hover:brightness-105 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 sm:text-sm"
           >
             {saving ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -409,7 +409,7 @@ export function AdminLayoutEditorPage() {
             type="button"
             disabled={previewMode}
             onClick={() => addTable('circle')}
-            className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#4a2b18]/18 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
           >
             <Circle className="h-4 w-4 text-brand-600" />
             <span>+ เพิ่มโต๊ะกลม</span>
@@ -418,7 +418,7 @@ export function AdminLayoutEditorPage() {
             type="button"
             disabled={previewMode}
             onClick={() => addTable('rectangle')}
-            className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#4a2b18]/18 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
           >
             <Square className="h-4 w-4 text-brand-600" />
             <span>+ เพิ่มโต๊ะสี่เหลี่ยม</span>

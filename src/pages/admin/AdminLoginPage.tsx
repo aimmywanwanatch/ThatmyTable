@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { KeyRound, Loader2, Mail, ShieldCheck, UserPlus } from 'lucide-react'
+import { Eye, EyeOff, KeyRound, Loader2, Mail, ShieldCheck, UserPlus } from 'lucide-react'
 import { useAuth } from '../../contexts/useAuth'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import { SupabaseSetupBanner } from '../../components/SupabaseSetupBanner'
@@ -15,6 +15,7 @@ export function AdminLoginPage() {
   const [mode, setMode] = useState<'login' | 'signup'>('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -167,14 +168,28 @@ export function AdminLoginPage() {
               <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a70]" />
               <input
                 id="admin-password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 required
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="soft-input w-full py-2.5 pl-9 pr-3 text-sm text-[#4a2b18]"
+                className="soft-input w-full py-2.5 pl-9 pr-11 text-sm text-[#4a2b18]"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'}
+                aria-pressed={showPassword}
+                title={showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'}
+                className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-[6px] text-[#8f6a4d] transition hover:bg-brand-100/70 hover:text-[#4a2b18]"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
             </div>
           </div>
 
