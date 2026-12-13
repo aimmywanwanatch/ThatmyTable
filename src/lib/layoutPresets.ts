@@ -6,8 +6,8 @@ export const PRESET_SEATS_PER_TABLE = 1
 /** Basic preset shape: square tables paired side by side. */
 export const PRESET_TABLE_SHAPE = 'square' as const
 
-/** Pairs per row before the preset starts a new row. */
-export const PRESET_PAIRS_PER_ROW = 5
+/** Pairs per row: 3 pair-columns. 30 seats fill 3 columns x 5 rows. */
+export const PRESET_PAIRS_PER_ROW = 3
 
 /** Upper limit of tables in the basic preset. */
 export const PRESET_MAX_TABLES = 500
