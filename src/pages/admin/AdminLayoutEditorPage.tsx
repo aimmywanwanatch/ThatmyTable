@@ -10,6 +10,7 @@ import {
   LayoutGrid,
   Loader2,
   Pencil,
+  Plus,
   RectangleHorizontal,
   RotateCcw,
   RotateCw,
@@ -41,6 +42,32 @@ import type {
   TableShape,
 } from '../../types/database'
 
+/** Common table patterns that admins add most often. */
+const COMMON_TABLE_PRESETS: Array<{
+  key: string
+  label: string
+  shape: TableShape
+  seats: number
+}> = [
+  { key: 'square-1', label: 'จัตุรัส 1 ที่นั่ง', shape: 'square', seats: 1 },
+  { key: 'square-4', label: 'จัตุรัส 4 ที่นั่ง', shape: 'square', seats: 4 },
+  { key: 'rect-4', label: 'ผืนผ้า 4 ที่นั่ง', shape: 'rectangle', seats: 4 },
+  { key: 'rect-6', label: 'ผืนผ้า 6 ที่นั่ง', shape: 'rectangle', seats: 6 },
+  { key: 'circle-6', label: 'กลม 6 ที่นั่ง', shape: 'circle', seats: 6 },
+]
+
+function ShapeIcon({
+  shape,
+  className,
+}: {
+  shape: TableShape
+  className?: string
+}) {
+  if (shape === 'circle') return <Circle className={className} />
+  if (shape === 'rectangle') return <RectangleHorizontal className={className} />
+  return <Square className={className} />
+}
+
 export function AdminLayoutEditorPage() {
   const { roomId } = useParams<{ roomId: string }>()
   const [room, setRoom] = useState<Room | null>(null)
@@ -57,6 +84,8 @@ export function AdminLayoutEditorPage() {
 
   const [presetSeats, setPresetSeats] = useState(30)
   const [presetNotice, setPresetNotice] = useState<string | null>(null)
+  const [newTableShape, setNewTableShape] = useState<TableShape>('square')
+  const [newTableSeats, setNewTableSeats] = useState(1)
 
   const loadLayout = useCallback(
     async (showSpinner = true) => {
@@ -171,7 +200,7 @@ export function AdminLayoutEditorPage() {
     })
   }, [tables])
 
-  const addTable = (shape: TableShape) => {
+  const addTable = (shape: TableShape, seatCount: number) => {
     setWarning(null)
     setSavedNotice(null)
     const idx = tables.length + 1
@@ -183,7 +212,7 @@ export function AdminLayoutEditorPage() {
       position_x: 240 + offset,
       position_y: 220 + offset,
       rotation: 0,
-      seat_count: shape === 'circle' ? 6 : 4,
+      seat_count: Math.max(1, Math.min(32, seatCount)),
       disabled_seat_numbers: [],
       occupied_seat_numbers: [],
     }
@@ -511,39 +540,98 @@ export function AdminLayoutEditorPage() {
         </div>
       </div>
 
-      {/* Add Table Controls + Legend */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[8px] app-card p-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            disabled={previewMode}
-            onClick={() => addTable('circle')}
-            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
-          >
-            <Circle className="h-4 w-4 text-brand-600" />
-            <span>+ เพิ่มโต๊ะกลม</span>
-          </button>
-          <button
-            type="button"
-            disabled={previewMode}
-            onClick={() => addTable('rectangle')}
-            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
-          >
-            <RectangleHorizontal className="h-4 w-4 text-brand-600" />
-            <span>+ เพิ่มโต๊ะสี่เหลี่ยมผืนผ้า</span>
-          </button>
-          <button
-            type="button"
-            disabled={previewMode}
-            onClick={() => addTable('square')}
-            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
-          >
-            <Square className="h-4 w-4 text-brand-600" />
-            <span>+ เพิ่มโต๊ะสี่เหลี่ยมจัตุรัส</span>
-          </button>
+      {/* Common table patterns + custom table */}
+      <div className="mb-4 rounded-[8px] app-card p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-950">
+              <LayoutGrid className="h-4 w-4 text-brand-600" />
+              <span>รูปแบบที่ใช้บ่อย</span>
+            </span>
+            {COMMON_TABLE_PRESETS.map((p) => (
+              <button
+                key={p.key}
+                type="button"
+                disabled={previewMode}
+                onClick={() => addTable(p.shape, p.seats)}
+                className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-100/70 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50"
+              >
+                <ShapeIcon shape={p.shape} className="h-4 w-4 text-brand-600" />
+                <span>{p.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <SeatStatusLegend showSelected={false} />
         </div>
 
-        <SeatStatusLegend showSelected={false} />
+        <div className="mt-3 flex flex-wrap items-end gap-3 border-t border-[#4a2b18]/12 pt-3">
+          <div>
+            <span className="mb-1 block text-xs font-semibold text-[#5c3a22]">
+              รูปทรงโต๊ะ
+            </span>
+            <div className="flex items-center gap-1">
+              {(['square', 'rectangle', 'circle'] as TableShape[]).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  disabled={previewMode}
+                  title={
+                    s === 'square'
+                      ? 'สี่เหลี่ยมจัตุรัส'
+                      : s === 'rectangle'
+                        ? 'สี่เหลี่ยมผืนผ้า'
+                        : 'วงกลม'
+                  }
+                  onClick={() => {
+                    setNewTableShape(s)
+                    if (s === 'square') setNewTableSeats(1)
+                  }}
+                  className={`inline-flex h-9 w-10 items-center justify-center rounded-[8px] border-2 transition disabled:opacity-50 ${
+                    newTableShape === s
+                      ? 'border-brand-600 bg-brand-50 text-brand-700'
+                      : 'border-[#4a2b18]/18 bg-white text-[#5c3a22] hover:bg-brand-50/70'
+                  }`}
+                >
+                  <ShapeIcon shape={s} className="h-4 w-4" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="w-28">
+            <label
+              htmlFor="new-table-seats"
+              className="mb-1 block text-xs font-semibold text-[#5c3a22]"
+            >
+              ที่นั่งต่อโต๊ะ
+            </label>
+            <input
+              id="new-table-seats"
+              type="number"
+              min={1}
+              max={32}
+              value={newTableSeats}
+              disabled={previewMode}
+              onChange={(e) =>
+                setNewTableSeats(
+                  Math.max(1, Math.min(32, Number.parseInt(e.target.value, 10) || 1)),
+                )
+              }
+              className="w-full rounded-[8px] border-2 border-[#4a2b18] px-3 py-1.5 text-sm font-semibold outline-none focus:border-brand-500 disabled:opacity-50"
+            />
+          </div>
+
+          <button
+            type="button"
+            disabled={previewMode}
+            onClick={() => addTable(newTableShape, newTableSeats)}
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] brand-gradient px-3 py-2 text-xs font-bold text-[#3f2410] shadow-[2px_2px_0_#4a2b18] transition hover:brightness-105 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50"
+          >
+            <Plus className="h-4 w-4" />
+            <span>เพิ่มโต๊ะ</span>
+          </button>
+        </div>
       </div>
 
       {/* Common preset layouts */}
