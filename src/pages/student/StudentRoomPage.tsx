@@ -7,6 +7,8 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  Download,
+  ImageDown,
   KeyRound,
   Loader2,
   RefreshCw,
@@ -20,12 +22,14 @@ import {
   type CanvasTableItem,
 } from '../../components/FloorPlanCanvas'
 import { SeatStatusLegend } from '../../components/SeatStatusLegend'
+import { bookingImageFileName, createBookingImage } from '../../lib/bookingImage'
 import { SupabaseSetupBanner } from '../../components/SupabaseSetupBanner'
 import { isSupabaseConfigured, requireSupabase } from '../../lib/supabase'
 import {
   cleanStudentName,
   clearLocalBookingToken,
   formatThaiDateTime,
+  getDeviceId,
   getLocalBookingToken,
   mapRpcErrorMessage,
   saveLocalBookingToken,
@@ -68,6 +72,10 @@ export function StudentRoomPage() {
   const [cancelling, setCancelling] = useState(false)
   const [copiedToken, setCopiedToken] = useState(false)
   const [copiedCancelLink, setCopiedCancelLink] = useState(false)
+  const [bookingImageUrl, setBookingImageUrl] = useState<string | null>(null)
+  const [bookingImageFile, setBookingImageFile] = useState('')
+  const [makingImage, setMakingImage] = useState(false)
+  const [imageError, setImageError] = useState<string | null>(null)
 
   const fetchLayout = useCallback(async () => {
     if (!roomCode || !isSupabaseConfigured) return
@@ -295,9 +303,18 @@ export function StudentRoomPage() {
         p_room_code: room.room_code,
         p_seat_id: selectedSeat.seatId,
         p_student_name: cleanName,
+        p_device_id: getDeviceId(),
       })
 
-      if (error) throw error
+      if (error) {
+        if (error.code === 'PGRST202') {
+          setBookingError(
+            'ฐานข้อมูลยังไม่รองรับกฎ 1 เครื่องต่อ 1 ที่นั่ง กรุณารันไฟล์ supabase/migrations/0003_one_seat_per_device.sql ใน Supabase ก่อน',
+          )
+          return
+        }
+        throw error
+      }
       const res = data as {
         ok: boolean
         error_code?: string
@@ -330,6 +347,28 @@ export function StudentRoomPage() {
       )
     } finally {
       setSubmitting(false)
+    }
+  }
+
+  // Free the generated preview when it is replaced or the page unmounts
+  useEffect(() => {
+    return () => {
+      if (bookingImageUrl) URL.revokeObjectURL(bookingImageUrl)
+    }
+  }, [bookingImageUrl])
+
+  const handleMakeBookingImage = async () => {
+    if (!confirmation) return
+    setMakingImage(true)
+    setImageError(null)
+    try {
+      const blob = await createBookingImage(confirmation)
+      setBookingImageUrl(URL.createObjectURL(blob))
+      setBookingImageFile(bookingImageFileName(confirmation))
+    } catch {
+      setImageError('สร้างภาพการจองไม่สำเร็จ กรุณาลองใหม่อีกครั้ง')
+    } finally {
+      setMakingImage(false)
     }
   }
 
@@ -535,6 +574,56 @@ export function StudentRoomPage() {
             </div>
           )}
 
+          <div className="mt-5 rounded-[8px] border border-[#4a2b18]/15 bg-white p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-bold text-[#4a2b18]">
+                  ภาพการจอง
+                </div>
+                <p className="mt-0.5 text-[11px] text-[#8f6a4d]">
+                  สร้างภาพไว้ใช้เป็นหลักฐาน แล้วดาวน์โหลดเก็บในเครื่องได้
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleMakeBookingImage}
+                disabled={makingImage}
+                className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-white px-3.5 py-2 text-xs font-semibold text-[#4a2b18] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-50 disabled:opacity-60"
+              >
+                {makingImage ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <ImageDown className="h-3.5 w-3.5" />
+                )}
+                <span>{bookingImageUrl ? 'สร้างภาพใหม่' : 'บันทึกภาพการจอง'}</span>
+              </button>
+            </div>
+
+            {imageError && (
+              <div className="mt-3 rounded-[8px] border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+                {imageError}
+              </div>
+            )}
+
+            {bookingImageUrl && (
+              <div className="mt-3 space-y-2">
+                <img
+                  src={bookingImageUrl}
+                  alt="ภาพการจอง"
+                  className="w-full rounded-[8px] border border-[#4a2b18]/20"
+                />
+                <a
+                  href={bookingImageUrl}
+                  download={bookingImageFile}
+                  className="brand-gradient inline-flex w-full items-center justify-center gap-2 rounded-[8px] border-2 border-[#4a2b18] px-4 py-2.5 text-xs font-bold text-[#3f2410] transition hover:brightness-110"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>ดาวน์โหลดภาพการจอง (.png)</span>
+                </a>
+              </div>
+            )}
+          </div>
+
           {bookingError && (
             <div className="mt-4 rounded-[8px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
               {bookingError}
@@ -704,7 +793,7 @@ export function StudentRoomPage() {
                   className="soft-input w-full px-3.5 py-2.5 text-sm"
                 />
                 <p className="mt-1.5 text-[11px] text-[#8f6a4d]">
-                  จำกัด 1 ชื่อต่อ 1 ที่นั่งในห้องนี้ และชื่อของคุณจะไม่แสดงให้ผู้เรียนคนอื่นเห็น
+                  จำกัด 1 เครื่องต่อ 1 ที่นั่งต่อห้องต่อรอบ และชื่อของคุณจะไม่แสดงให้ผู้เรียนคนอื่นเห็น
                 </p>
               </div>
 

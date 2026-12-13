@@ -117,6 +117,10 @@ export function mapRpcErrorMessage(errorCode?: string, extra?: Record<string, un
       return 'ขออภัย ที่นั่งนี้ถูกจองไปแล้ว กรุณาเลือกที่นั่งอื่น (Seat is no longer available)'
     case 'DUPLICATE_NAME_BOOKING':
       return 'ชื่อนี้มีการจองที่นั่งอยู่ในห้องนี้แล้ว (1 ชื่อสามารถจองได้ 1 ที่นั่งต่อห้อง)'
+    case 'DEVICE_ALREADY_BOOKED':
+      return 'เครื่องนี้จองที่นั่งในห้องนี้แล้ว 1 ที่นั่ง (1 เครื่องจองได้ 1 ที่นั่งต่อห้องต่อรอบ) กรุณายกเลิกการจองเดิมก่อนจองใหม่'
+    case 'INVALID_DEVICE':
+      return 'ไม่สามารถระบุเครื่องนี้ได้ กรุณารีเฟรชหน้าแล้วลองใหม่'
     case 'INVALID_TOKEN':
     case 'BOOKING_NOT_FOUND':
       return 'ไม่พบข้อมูลการจองจากรหัสยกเลิกนี้'
@@ -133,6 +137,25 @@ export function mapRpcErrorMessage(errorCode?: string, extra?: Record<string, un
       return 'ไม่มีสิทธิ์เข้าถึงหรือแก้ไขห้องนี้ กรุณาเข้าสู่ระบบใหม่'
     default:
       return 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง'
+  }
+}
+
+const DEVICE_ID_STORAGE_KEY = 'ssb_device_id'
+
+/** Stable per-browser device id used to limit one seat per device per room round. */
+export function getDeviceId(): string {
+  try {
+    const saved = localStorage.getItem(DEVICE_ID_STORAGE_KEY)
+    if (saved && /^[A-Za-z0-9_-]{8,64}$/.test(saved)) return saved
+
+    const created =
+      typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID()
+        : `dev-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+    localStorage.setItem(DEVICE_ID_STORAGE_KEY, created)
+    return created
+  } catch {
+    return `dev-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
   }
 }
 
