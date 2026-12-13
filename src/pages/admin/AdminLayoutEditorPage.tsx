@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   Armchair,
   ArrowLeft,
+  BookmarkPlus,
   CheckCircle2,
   Circle,
   Eye,
@@ -18,6 +19,7 @@ import {
   Square,
   Trash2,
   Users,
+  X,
 } from 'lucide-react'
 import {
   FloorPlanCanvas,
@@ -35,19 +37,67 @@ import type {
   TableShape,
 } from '../../types/database'
 
-/** Common table patterns that admins add most often. */
-const COMMON_TABLE_PRESETS: Array<{
+interface TablePresetButton {
   key: string
-  label: string
   shape: TableShape
   seats: number
-}> = [
-  { key: 'square-1', label: 'จัตุรัส 1 ที่นั่ง', shape: 'square', seats: 1 },
-  { key: 'square-4', label: 'จัตุรัส 4 ที่นั่ง', shape: 'square', seats: 4 },
-  { key: 'rect-4', label: 'ผืนผ้า 4 ที่นั่ง', shape: 'rectangle', seats: 4 },
-  { key: 'rect-6', label: 'ผืนผ้า 6 ที่นั่ง', shape: 'rectangle', seats: 6 },
-  { key: 'circle-6', label: 'กลม 6 ที่นั่ง', shape: 'circle', seats: 6 },
+}
+
+/** Common table patterns that admins add most often. */
+const COMMON_TABLE_PRESETS: TablePresetButton[] = [
+  { key: 'square-1', shape: 'square', seats: 1 },
+  { key: 'square-4', shape: 'square', seats: 4 },
+  { key: 'rect-4', shape: 'rectangle', seats: 4 },
+  { key: 'rect-6', shape: 'rectangle', seats: 6 },
+  { key: 'circle-6', shape: 'circle', seats: 6 },
 ]
+
+const CUSTOM_PRESETS_STORAGE_KEY = 'thatmytable:common-table-presets'
+
+const SHAPE_LABELS: Record<TableShape, string> = {
+  square: 'จัตุรัส',
+  rectangle: 'ผืนผ้า',
+  circle: 'กลม',
+}
+
+/** "จัตุรัส 1 ที่นั่ง" — label used on every preset button. */
+function presetLabel(preset: { shape: TableShape; seats: number }): string {
+  return `${SHAPE_LABELS[preset.shape]} ${preset.seats} ที่นั่ง`
+}
+
+/** Load admin-saved presets from this browser; ignore broken data. */
+function loadCustomPresets(): TablePresetButton[] {
+  try {
+    const raw = localStorage.getItem(CUSTOM_PRESETS_STORAGE_KEY)
+    if (!raw) return []
+    const parsed: unknown = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+    const list: TablePresetButton[] = []
+    for (const item of parsed) {
+      if (!item || typeof item !== 'object') continue
+      const shape = (item as { shape?: unknown }).shape
+      const seats = (item as { seats?: unknown }).seats
+      if (shape !== 'square' && shape !== 'rectangle' && shape !== 'circle') continue
+      if (typeof seats !== 'number' || !Number.isFinite(seats)) continue
+      const count = Math.max(1, Math.min(32, Math.floor(seats)))
+      const key = `${shape}-${count}`
+      if (COMMON_TABLE_PRESETS.some((p) => p.key === key)) continue
+      if (list.some((p) => p.key === key)) continue
+      list.push({ key, shape, seats: count })
+    }
+    return list
+  } catch {
+    return []
+  }
+}
+
+function persistCustomPresets(presets: TablePresetButton[]) {
+  try {
+    localStorage.setItem(CUSTOM_PRESETS_STORAGE_KEY, JSON.stringify(presets))
+  } catch {
+    // Keep the presets for this session when storage is unavailable
+  }
+}
 
 function ShapeIcon({
   shape,
@@ -79,6 +129,10 @@ export function AdminLayoutEditorPage() {
   const [presetNotice, setPresetNotice] = useState<string | null>(null)
   const [newTableShape, setNewTableShape] = useState<TableShape>('square')
   const [newTableSeats, setNewTableSeats] = useState(1)
+  const [customPresets, setCustomPresets] = useState<TablePresetButton[]>(() =>
+    loadCustomPresets(),
+  )
+  const [customPresetNotice, setCustomPresetNotice] = useState<string | null>(null)
 
   const loadLayout = useCallback(
     async (showSpinner = true) => {
@@ -212,6 +266,32 @@ export function AdminLayoutEditorPage() {
     setTables((prev) => [...prev, newTable])
     setSelectedKey(newTable.clientKey)
     setDirty(true)
+  }
+
+  /** Save the chosen shape + seat count as a one-click preset button. */
+  const handleSaveCommonPreset = () => {
+    const shape = newTableShape
+    const seats = Math.max(1, Math.min(32, Math.floor(newTableSeats) || 1))
+    const key = `${shape}-${seats}`
+
+    if ([...COMMON_TABLE_PRESETS, ...customPresets].some((p) => p.key === key)) {
+      setCustomPresetNotice(`ปุ่ม "${presetLabel({ shape, seats })}" มีอยู่แล้ว`)
+      return
+    }
+
+    const next = [...customPresets, { key, shape, seats }]
+    setCustomPresets(next)
+    persistCustomPresets(next)
+    setCustomPresetNotice(
+      `เพิ่มปุ่ม "${presetLabel({ shape, seats })}" แล้ว กดปุ่มนี้เพื่อเพิ่มโต๊ะได้ทันที`,
+    )
+  }
+
+  const handleRemoveCommonPreset = (key: string) => {
+    const next = customPresets.filter((p) => p.key !== key)
+    setCustomPresets(next)
+    persistCustomPresets(next)
+    setCustomPresetNotice(null)
   }
 
   const updateSelectedTable = (updater: (t: EditableTable) => EditableTable) => {
@@ -495,18 +575,34 @@ export function AdminLayoutEditorPage() {
               <LayoutGrid className="h-4 w-4 text-brand-600" />
               <span>รูปแบบที่ใช้บ่อย</span>
             </span>
-            {COMMON_TABLE_PRESETS.map((p) => (
-              <button
-                key={p.key}
-                type="button"
-                disabled={previewMode}
-                onClick={() => addTable(p.shape, p.seats)}
-                className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-100/70 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50"
-              >
-                <ShapeIcon shape={p.shape} className="h-4 w-4 text-brand-600" />
-                <span>{p.label}</span>
-              </button>
-            ))}
+            {[...COMMON_TABLE_PRESETS, ...customPresets].map((p) => {
+              const isCustom = customPresets.some((c) => c.key === p.key)
+              return (
+                <span key={p.key} className="inline-flex items-center">
+                  <button
+                    type="button"
+                    disabled={previewMode}
+                    onClick={() => addTable(p.shape, p.seats)}
+                    className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-100/70 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50"
+                  >
+                    <ShapeIcon shape={p.shape} className="h-4 w-4 text-brand-600" />
+                    <span>{presetLabel(p)}</span>
+                  </button>
+                  {isCustom && (
+                    <button
+                      type="button"
+                      disabled={previewMode}
+                      onClick={() => handleRemoveCommonPreset(p.key)}
+                      title={`ลบปุ่ม "${presetLabel(p)}"`}
+                      aria-label={`ลบปุ่ม ${presetLabel(p)}`}
+                      className="ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#4a2b18] bg-white text-[#4a2b18] transition hover:bg-rose-50 disabled:opacity-50"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </span>
+              )
+            })}
           </div>
 
           <SeatStatusLegend showSelected={false} />
@@ -578,7 +674,25 @@ export function AdminLayoutEditorPage() {
             <Plus className="h-4 w-4" />
             <span>เพิ่มโต๊ะ</span>
           </button>
+
+          <button
+            type="button"
+            disabled={previewMode}
+            onClick={handleSaveCommonPreset}
+            title="เพิ่มรูปแบบนี้เป็นปุ่มในรายการรูปแบบที่ใช้บ่อย"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-white px-3 py-2 text-xs font-semibold text-[#4a2b18] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-50 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50"
+          >
+            <BookmarkPlus className="h-4 w-4 text-brand-600" />
+            <span>เพิ่มเป็นรูปแบบที่ใช้บ่อย</span>
+          </button>
         </div>
+
+        {customPresetNotice && (
+          <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-emerald-800">
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+            <span>{customPresetNotice}</span>
+          </p>
+        )}
       </div>
 
       {/* Add seats by people count */}
