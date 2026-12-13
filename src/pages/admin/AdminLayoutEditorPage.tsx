@@ -25,13 +25,6 @@ import {
   type CanvasTableItem,
 } from '../../components/FloorPlanCanvas'
 import { SeatStatusLegend } from '../../components/SeatStatusLegend'
-import {
-  getPresetPositions,
-  getPresetTableCount,
-  PRESET_MAX_TABLES,
-  PRESET_SEATS_PER_TABLE,
-  PRESET_TABLE_SHAPE,
-} from '../../lib/layoutPresets'
 import { requireSupabase } from '../../lib/supabase'
 import { mapRpcErrorMessage } from '../../lib/utils'
 import type {
@@ -298,52 +291,6 @@ export function AdminLayoutEditorPage() {
       seat_count: clamped,
       disabled_seat_numbers: t.disabled_seat_numbers.filter((n) => n <= clamped),
     }))
-  }
-
-  const handleApplyPresetLayout = () => {
-    setWarning(null)
-    setSavedNotice(null)
-    setPresetNotice(null)
-
-    if (tables.some((t) => t.occupied_seat_numbers.length > 0)) {
-      setWarning(
-        'ห้องนี้มีที่นั่งที่ถูกจองอยู่ จึงแทนที่ผังเดิมด้วยผังพื้นฐานไม่ได้ กรุณายกเลิกการจองก่อน',
-      )
-      return
-    }
-
-    const targetSeats = Math.max(1, Math.min(PRESET_MAX_TABLES, presetSeats || 1))
-    const tableCount = getPresetTableCount(targetSeats)
-
-    if (
-      tables.length > 0 &&
-      !window.confirm(
-        'การจัดผังพื้นฐานจะแทนที่โต๊ะทั้งหมดในผังปัจจุบัน (ยังไม่บันทึกจนกว่าจะกด "บันทึกผัง") ต้องการทำต่อหรือไม่?',
-      )
-    ) {
-      return
-    }
-
-    const next: EditableTable[] = getPresetPositions(tableCount).map(
-      (pos, i) => ({
-        clientKey: `new-${crypto.randomUUID()}`,
-        table_name: `โต๊ะ ${i + 1}`,
-        shape: PRESET_TABLE_SHAPE,
-        position_x: pos.x,
-        position_y: pos.y,
-        rotation: 0,
-        seat_count: PRESET_SEATS_PER_TABLE,
-        disabled_seat_numbers: [],
-        occupied_seat_numbers: [],
-      }),
-    )
-
-    setTables(next)
-    setSelectedKey(next[0]?.clientKey ?? null)
-    setDirty(true)
-    setPresetNotice(
-      `จัดผังพื้นฐานแล้ว: ${tableCount} โต๊ะ × ${PRESET_SEATS_PER_TABLE} ที่นั่ง = ${tableCount} ที่นั่ง (กด "บันทึกผัง" เพื่อยืนยัน)`,
-    )
   }
 
   const handleAddSeatsByPeople = () => {
@@ -634,7 +581,7 @@ export function AdminLayoutEditorPage() {
         </div>
       </div>
 
-      {/* Common preset layouts */}
+      {/* Add seats by people count */}
       <div className="mb-4 rounded-[8px] app-card p-3">
         <div className="flex flex-wrap items-end gap-2">
           <div className="w-full sm:w-44">
@@ -661,16 +608,6 @@ export function AdminLayoutEditorPage() {
           <button
             type="button"
             disabled={previewMode}
-            onClick={handleApplyPresetLayout}
-            className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
-          >
-            <LayoutGrid className="h-4 w-4 text-brand-600" />
-            <span>จัดผังพื้นฐาน 3 คอลัมน์ × 5 แถว</span>
-          </button>
-
-          <button
-            type="button"
-            disabled={previewMode}
             onClick={handleAddSeatsByPeople}
             className="inline-flex items-center gap-1.5 rounded-[8px] border-2 border-[#4a2b18] bg-white px-3 py-2 text-xs font-semibold text-[#4a2b18] shadow-[2px_2px_0_#4a2b18] transition hover:bg-brand-50 disabled:opacity-50"
           >
@@ -678,10 +615,6 @@ export function AdminLayoutEditorPage() {
             <span>เพิ่มที่นั่งตามจำนวนคน</span>
           </button>
 
-          <p className="text-xs leading-relaxed text-[#6f4a2c] sm:max-w-xs">
-            ผังพื้นฐาน = โต๊ะสี่เหลี่ยมจัตุรัส 1 ที่นั่งต่อโต๊ะ เรียงเป็น 3 คอลัมน์
-            จำนวน 15 คน = 5 แถวพอดี ระบบสร้างจำนวนโต๊ะตามจำนวนคนที่กรอก
-          </p>
         </div>
 
         {presetNotice && (
