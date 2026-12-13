@@ -129,17 +129,17 @@ export function FloorPlanCanvas({
   }
 
   return (
-    <div className="relative flex flex-col overflow-hidden rounded-[26px] border border-white/70 bg-white/85 backdrop-blur-xl shadow-sm">
+    <div className="relative flex flex-col overflow-hidden rounded-[26px] app-card">
       {/* Canvas Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-brand-100/60 px-3 py-2 text-xs">
-        <div className="flex items-center gap-2 text-slate-600">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#4a2b18]/18 bg-brand-100/60 px-3 py-2 text-xs">
+        <div className="flex items-center gap-2 text-[#6f4a2c]">
           {mode === 'editor' ? (
-            <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#5c3a22]">
               <Move className="h-3.5 w-3.5 text-brand-600" />
               ลากโต๊ะเพื่อจัดตำแหน่ง • แตะที่นั่งเพื่อเปิด/ปิดใช้งาน
             </span>
           ) : (
-            <span className="font-medium text-slate-700">
+            <span className="font-medium text-[#5c3a22]">
               {mode === 'preview'
                 ? 'โหมดแสดงตัวอย่างมุมมองผู้เรียน (Preview)'
                 : 'แตะที่นั่งสีเขียว (ว่าง) เพื่อเลือกจอง'}
@@ -151,18 +151,18 @@ export function FloorPlanCanvas({
           <button
             type="button"
             onClick={() => setZoom((z) => Math.max(0.35, Math.round((z - 0.15) * 100) / 100))}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/70 bg-white/85 backdrop-blur-xl text-slate-700 hover:bg-brand-100/70"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg app-card text-[#5c3a22] hover:bg-brand-100/70"
             title="ซูมออก (Zoom out)"
           >
             <ZoomOut className="h-4 w-4" />
           </button>
-          <span className="min-w-[46px] text-center font-mono text-xs font-medium text-slate-700">
+          <span className="min-w-[46px] text-center font-mono text-xs font-medium text-[#5c3a22]">
             {Math.round(zoom * 100)}%
           </span>
           <button
             type="button"
             onClick={() => setZoom((z) => Math.min(1.6, Math.round((z + 0.15) * 100) / 100))}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/70 bg-white/85 backdrop-blur-xl text-slate-700 hover:bg-brand-100/70"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg app-card text-[#5c3a22] hover:bg-brand-100/70"
             title="ซูมเข้า (Zoom in)"
           >
             <ZoomIn className="h-4 w-4" />
@@ -170,7 +170,7 @@ export function FloorPlanCanvas({
           <button
             type="button"
             onClick={fitToScreen}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/70 bg-white/85 backdrop-blur-xl px-2.5 text-xs font-medium text-slate-700 hover:bg-brand-100/70"
+            className="inline-flex h-8 items-center gap-1 rounded-lg app-card px-2.5 text-xs font-medium text-[#5c3a22] hover:bg-brand-100/70"
             title="พอดีหน้าจอ (Fit to screen)"
           >
             <Maximize2 className="h-3.5 w-3.5" />
@@ -188,8 +188,8 @@ export function FloorPlanCanvas({
         className={`canvas-grid relative w-full overflow-auto ${minHeightClass}`}
       >
         {tables.length === 0 ? (
-          <div className="flex h-full min-h-[300px] flex-col items-center justify-center p-6 text-center text-slate-500">
-            <p className="text-sm font-medium text-slate-700">
+          <div className="flex h-full min-h-[300px] flex-col items-center justify-center p-6 text-center text-[#8f6a4d]">
+            <p className="text-sm font-medium text-[#5c3a22]">
               ยังไม่มีโต๊ะในห้องนี้
             </p>
             <p className="mt-1 text-xs">
@@ -255,7 +255,7 @@ export function FloorPlanCanvas({
                       } ${
                         isSelectedTable
                           ? 'border-brand-600 bg-brand-50/90 ring-4 ring-brand-500/20'
-                          : 'border-slate-300 bg-white/95 hover:border-slate-400'
+                          : 'border-[#4a2b18] bg-white/95 hover:border-slate-400'
                       }`}
                     >
                       {/* Counter-rotate label slightly? Keeping aligned with table or upright */}
@@ -265,10 +265,10 @@ export function FloorPlanCanvas({
                         }}
                         className="pointer-events-none flex flex-col items-center leading-tight"
                       >
-                        <span className="max-w-[110px] truncate text-xs font-bold text-slate-800 sm:text-sm">
+                        <span className="max-w-[110px] truncate text-xs font-bold text-[#4a2b18] sm:text-sm">
                           {table.table_name}
                         </span>
-                        <span className="mt-0.5 text-[10px] font-medium text-slate-500">
+                        <span className="mt-0.5 text-[10px] font-medium text-[#8f6a4d]">
                           {reservedCount}/{table.seat_count} จองแล้ว
                         </span>
                       </div>
@@ -299,7 +299,7 @@ export function FloorPlanCanvas({
 
                       if (!seat.is_enabled) {
                         seatClasses =
-                          'seat-disabled-pattern border-slate-300 text-slate-500 cursor-not-allowed'
+                          'seat-disabled-pattern border-[#4a2b18] text-[#8f6a4d] cursor-not-allowed'
                         ariaLabel = `โต๊ะ ${table.table_name} ที่นั่ง ${seat.seat_number} ปิดใช้งาน`
                       } else if (seat.is_reserved) {
                         seatClasses =

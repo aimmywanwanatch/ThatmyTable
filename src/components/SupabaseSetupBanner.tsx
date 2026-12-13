@@ -2,17 +2,17 @@ import { AlertTriangle, Database } from 'lucide-react'
 
 export function SupabaseSetupBanner() {
   return (
-    <div className="mx-auto my-8 max-w-2xl rounded-[26px] border border-amber-200 bg-amber-50 p-6 text-slate-800 shadow-sm">
+    <div className="mx-auto my-8 max-w-2xl rounded-[26px] border border-amber-200 bg-amber-50 p-6 text-[#4a2b18] shadow-sm">
       <div className="flex items-start gap-3">
         <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-amber-600" />
         <div className="space-y-3 text-sm">
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-[#4a2b18]">
             ยังไม่ได้เชื่อมต่อ Supabase (Supabase Configuration Required)
           </h2>
-          <p className="leading-relaxed text-slate-700">
+          <p className="leading-relaxed text-[#5c3a22]">
             กรุณาตั้งค่าโปรเจกต์ Supabase ของคุณก่อนใช้งานจริง โดยทำตามขั้นตอนต่อไปนี้:
           </p>
-          <ol className="list-decimal space-y-1.5 pl-5 text-slate-700">
+          <ol className="list-decimal space-y-1.5 pl-5 text-[#5c3a22]">
             <li>
               รันไฟล์ SQL migration{' '}
               <code className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs">

@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #f5f1ff;
-  --color-brand-100: #ece4ff;
-  --color-brand-200: #dbcdfc;
-  --color-brand-300: #c4adf8;
-  --color-brand-400: #a98af2;
-  --color-brand-500: #8f68ea;
-  --color-brand-600: #7c50dd;
-  --color-brand-700: #6a3fc3;
-  --color-brand-800: #57349e;
-  --color-brand-900: #452a7c;
-  --color-brand-950: #2c1a55;
+  --color-brand-50: #fff8e8;
+  --color-brand-100: #ffefc9;
+  --color-brand-200: #ffe08a;
+  --color-brand-300: #ffd24d;
+  --color-brand-400: #ffb628;
+  --color-brand-500: #ff9c14;
+  --color-brand-600: #f47b18;
+  --color-brand-700: #c2560b;
+  --color-brand-800: #933d0a;
+  --color-brand-900: #6b2b09;
+  --color-brand-950: #4a2b18;
 }
 
 @layer base {
@@ -23,85 +23,91 @@
     font-family: 'Noto Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
     margin: 0;
     min-height: 100vh;
-    color: #2b2140;
-    background-color: #ddd5f4;
+    color: #4a2b18;
+    background-color: #43b9e8;
     background-image:
-      radial-gradient(58% 46% at 12% 4%, rgba(255, 255, 255, 0.75), transparent 70%),
-      radial-gradient(46% 42% at 92% 0%, rgba(168, 138, 242, 0.55), transparent 72%),
-      radial-gradient(52% 48% at 88% 92%, rgba(255, 255, 255, 0.65), transparent 72%),
-      linear-gradient(168deg, #e4ddfb 0%, #d9d0f5 46%, #e9e3fb 100%);
+      radial-gradient(38rem 18rem at 6% -8%, rgba(255, 255, 255, 0.95), transparent 68%),
+      radial-gradient(30rem 14rem at 92% 2%, rgba(255, 255, 255, 0.9), transparent 70%),
+      radial-gradient(24rem 11rem at 48% 22%, rgba(255, 255, 255, 0.5), transparent 74%),
+      linear-gradient(180deg, #6ed0f4 0%, #38b2e4 58%, #8ddcf6 100%);
     background-attachment: fixed;
   }
 
+  h1,
+  h2,
+  h3 {
+    font-family: 'Kanit', 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
   ::selection {
-    background-color: #dbcdfc;
-    color: #2c1a55;
+    background-color: #ffd24d;
+    color: #4a2b18;
   }
 }
 
 /* Dotted canvas grid for layout editor and student floor plan */
 .canvas-grid {
-  background-color: #f7f4ff;
-  background-image: radial-gradient(rgba(124, 80, 221, 0.22) 1px, transparent 1px);
+  background-color: #fffdf5;
+  background-image: radial-gradient(rgba(74, 43, 24, 0.22) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 .seat-disabled-pattern {
   background-image: repeating-linear-gradient(
     -45deg,
-    #f1ecfd,
-    #f1ecfd 4px,
-    #e2d9f8 4px,
-    #e2d9f8 8px
+    #f6f1e6,
+    #f6f1e6 4px,
+    #e7dfcd 4px,
+    #e7dfcd 8px
   );
 }
 
 @layer components {
-  /* Soft frosted panel used for page headers and highlight blocks */
+  /* Comic poster card: cream panel, thick brown outline, hard offset shadow */
   .app-panel {
-    border-radius: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.92) 0%,
-      rgba(245, 241, 255, 0.82) 100%
-    );
-    box-shadow:
-      0 28px 60px -34px rgba(69, 42, 124, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(18px);
+    border-radius: 28px;
+    border: 3px solid #4a2b18;
+    background-color: #fffaf1;
+    box-shadow: 7px 7px 0 #4a2b18;
+  }
+
+  .app-card {
+    border-radius: 26px;
+    border: 3px solid #4a2b18;
+    background-color: #fffaf1;
+    box-shadow: 6px 6px 0 #4a2b18;
   }
 
   .app-hero {
-    border-radius: 34px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background:
-      radial-gradient(90% 120% at 8% 0%, rgba(255, 255, 255, 0.95) 0%, transparent 58%),
-      radial-gradient(80% 120% at 100% 100%, rgba(196, 173, 248, 0.85) 0%, transparent 62%),
-      linear-gradient(150deg, #f7f3ff 0%, #e4d9fb 52%, #cbb8f6 100%);
-    box-shadow:
-      0 30px 70px -34px rgba(69, 42, 124, 0.6),
-      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+    border: 3px solid #4a2b18;
+    background-color: #fff7df;
+    background-image: radial-gradient(rgba(74, 43, 24, 0.1) 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
+    box-shadow: 8px 8px 0 #4a2b18;
   }
 
+  /* Primary action: bright flat gradient with brown outline */
   .brand-gradient {
-    background-image: linear-gradient(140deg, #9d7bf3 0%, #7c50dd 55%, #6236bd 100%);
+    border: 3px solid #4a2b18;
+    background-image: linear-gradient(135deg, #ffd24d 0%, #ff9c14 48%, #f47b18 100%);
+    box-shadow: 4px 4px 0 #4a2b18;
   }
 
   .soft-input {
-    border-radius: 18px;
-    border: 1px solid rgba(124, 80, 221, 0.18);
-    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    border: 2.5px solid #4a2b18;
+    background-color: #ffffff;
+    box-shadow: 3px 3px 0 rgba(74, 43, 24, 0.22);
     transition:
-      border-color 0.2s ease,
-      box-shadow 0.2s ease,
-      background-color 0.2s ease;
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
   }
 
   .soft-input:focus {
     outline: none;
-    border-color: #8f68ea;
-    background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(143, 104, 234, 0.18);
+    background-color: #fffdf4;
+    box-shadow: 4px 4px 0 #ffb628;
   }
 }

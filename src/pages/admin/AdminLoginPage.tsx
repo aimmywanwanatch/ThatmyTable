@@ -77,7 +77,7 @@ export function AdminLoginPage() {
     <div className="mx-auto flex min-h-[calc(100vh-72px)] max-w-md flex-col justify-center px-4 py-10">
       <div className="app-panel p-6 sm:p-8">
         <div className="mb-6 text-center">
-          <div className="brand-gradient mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[22px] text-white shadow-[0_18px_30px_-18px_rgba(98,54,189,0.95)]">
+          <div className="brand-gradient mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[22px] text-[#3f2410]">
             <ShieldCheck className="h-7 w-7" />
           </div>
           <h1 className="text-xl font-bold text-brand-950">
@@ -85,7 +85,7 @@ export function AdminLoginPage() {
               ? 'เข้าสู่ระบบผู้ดูแล (Admin Login)'
               : 'สมัครบัญชีผู้ดูแล (Admin Sign Up)'}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#8f6a4d]">
             สำหรับผู้สอนและผู้จัดกิจกรรมเพื่อสร้างห้องและจัดการผังที่นั่ง
           </p>
         </div>
@@ -99,8 +99,8 @@ export function AdminLoginPage() {
             }}
             className={`rounded-full py-2 transition ${
               mode === 'login'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#4a2b18] shadow-sm'
+                : 'text-[#6f4a2c] hover:text-[#4a2b18]'
             }`}
           >
             เข้าสู่ระบบ
@@ -113,8 +113,8 @@ export function AdminLoginPage() {
             }}
             className={`rounded-full py-2 transition ${
               mode === 'signup'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#4a2b18] shadow-sm'
+                : 'text-[#6f4a2c] hover:text-[#4a2b18]'
             }`}
           >
             สร้างบัญชีใหม่
@@ -137,12 +137,12 @@ export function AdminLoginPage() {
           <div>
             <label
               htmlFor="admin-email"
-              className="mb-1.5 block text-xs font-semibold text-slate-700"
+              className="mb-1.5 block text-xs font-semibold text-[#5c3a22]"
             >
               อีเมล (Email)
             </label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a70]" />
               <input
                 id="admin-email"
                 type="email"
@@ -151,7 +151,7 @@ export function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="teacher@school.ac.th"
-                className="soft-input w-full py-2.5 pl-9 pr-3 text-sm text-slate-900"
+                className="soft-input w-full py-2.5 pl-9 pr-3 text-sm text-[#4a2b18]"
               />
             </div>
           </div>
@@ -159,12 +159,12 @@ export function AdminLoginPage() {
           <div>
             <label
               htmlFor="admin-password"
-              className="mb-1.5 block text-xs font-semibold text-slate-700"
+              className="mb-1.5 block text-xs font-semibold text-[#5c3a22]"
             >
               รหัสผ่าน (Password)
             </label>
             <div className="relative">
-              <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a70]" />
               <input
                 id="admin-password"
                 type="password"
@@ -173,7 +173,7 @@ export function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="soft-input w-full py-2.5 pl-9 pr-3 text-sm text-slate-900"
+                className="soft-input w-full py-2.5 pl-9 pr-3 text-sm text-[#4a2b18]"
               />
             </div>
           </div>
@@ -181,7 +181,7 @@ export function AdminLoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[18px] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_30px_-20px_rgba(98,54,189,0.95)] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[18px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />

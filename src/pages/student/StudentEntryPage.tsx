@@ -44,15 +44,15 @@ export function StudentEntryPage() {
         <section className="app-hero relative overflow-hidden p-7 sm:p-10">
           <div
             aria-hidden="true"
-            className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/60 blur-2xl"
+            className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/70 blur-2xl"
           />
           <div
             aria-hidden="true"
-            className="absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-brand-400/30 blur-3xl"
+            className="absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-[#ffd24d]/60 blur-3xl"
           />
 
           <div className="relative">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-wide text-brand-700 uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#4a2b18] bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-brand-700 uppercase shadow-[2px_2px_0_#4a2b18]">
               <Sparkles className="h-3.5 w-3.5" />
               Smart Seat Booking
             </span>
@@ -60,7 +60,7 @@ export function StudentEntryPage() {
             <h1 className="mt-5 text-3xl leading-tight font-bold text-brand-950 sm:text-4xl">
               เลือกที่นั่งของคุณ
               <br />
-              <span className="bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent">
+              <span className="mt-1 inline-block bg-[#ffd24d] px-2 box-decoration-clone">
                 ได้ในไม่กี่วินาที
               </span>
             </h1>
@@ -70,8 +70,8 @@ export function StudentEntryPage() {
             </p>
 
             <div className="mt-7 space-y-3">
-              <div className="flex items-center gap-3 rounded-[22px] border border-white/70 bg-white/70 p-3.5 backdrop-blur-md">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-100 text-brand-700">
+              <div className="flex items-center gap-3 rounded-[20px] border-[2.5px] border-[#4a2b18] bg-[#ffd9ea] p-3.5 shadow-[3px_3px_0_#4a2b18]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border-2 border-[#4a2b18] bg-white text-[#4a2b18]">
                   <KeyboardIcon />
                 </div>
                 <div>
@@ -84,8 +84,8 @@ export function StudentEntryPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-[22px] border border-white/70 bg-white/70 p-3.5 backdrop-blur-md">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-100 text-brand-700">
+              <div className="flex items-center gap-3 rounded-[20px] border-[2.5px] border-[#4a2b18] bg-[#bfeee3] p-3.5 shadow-[3px_3px_0_#4a2b18]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border-2 border-[#4a2b18] bg-white text-[#4a2b18]">
                   <MousePointerClick className="h-5 w-5" />
                 </div>
                 <div>
@@ -98,8 +98,8 @@ export function StudentEntryPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-[22px] border border-white/70 bg-white/70 p-3.5 backdrop-blur-md">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-100 text-brand-700">
+              <div className="flex items-center gap-3 rounded-[20px] border-[2.5px] border-[#4a2b18] bg-[#ffe7a1] p-3.5 shadow-[3px_3px_0_#4a2b18]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border-2 border-[#4a2b18] bg-white text-[#4a2b18]">
                   <Ticket className="h-5 w-5" />
                 </div>
                 <div>
@@ -118,7 +118,7 @@ export function StudentEntryPage() {
         {/* Join form panel */}
         <section className="app-panel flex flex-col justify-center p-6 sm:p-9">
           <div className="mb-6 text-center">
-            <div className="brand-gradient mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[22px] text-white shadow-[0_18px_30px_-18px_rgba(98,54,189,0.95)]">
+            <div className="brand-gradient mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[22px] text-[#3f2410]">
               <Armchair className="h-7 w-7" />
             </div>
             <h2 className="text-xl font-bold text-brand-950">
@@ -154,20 +154,20 @@ export function StudentEntryPage() {
                   setRoomCode(e.target.value.toUpperCase().replace(/\s+/g, ''))
                 }
                 placeholder="เช่น ABC123"
-                className="soft-input w-full px-4 py-4 text-center font-mono text-xl font-bold tracking-[0.18em] text-brand-950 uppercase placeholder:text-base placeholder:font-medium placeholder:tracking-normal placeholder:text-slate-400 placeholder:normal-case"
+                className="soft-input w-full px-4 py-4 text-center font-mono text-xl font-bold tracking-[0.18em] text-brand-950 uppercase placeholder:text-base placeholder:font-medium placeholder:tracking-normal placeholder:text-[#a98a70] placeholder:normal-case"
               />
             </div>
 
             <button
               type="submit"
-              className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[20px] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_20px_35px_-20px_rgba(98,54,189,0.95)] transition hover:brightness-110 active:scale-[0.99]"
+              className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[20px] px-5 py-3.5 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 active:scale-[0.99]"
             >
               <span>เข้าดูผังที่นั่ง</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
 
-          <div className="mt-6 flex flex-col gap-2.5 border-t border-brand-100 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-2.5 border-t-2 border-[#4a2b18]/15 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
             <Link
               to="/cancel"
               className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline"
@@ -178,7 +178,7 @@ export function StudentEntryPage() {
 
             <Link
               to="/admin/login"
-              className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-brand-800"
+              className="inline-flex items-center gap-1.5 font-medium text-[#6f4a2c] hover:text-brand-800"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>สำหรับผู้ดูแลระบบ</span>

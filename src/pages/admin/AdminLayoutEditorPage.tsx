@@ -301,7 +301,7 @@ export function AdminLayoutEditorPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-slate-500">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-[#8f6a4d]">
         <Loader2 className="h-7 w-7 animate-spin text-brand-600" />
         <p className="text-sm">กำลังโหลดตัวแก้ไขผังที่นั่ง...</p>
       </div>
@@ -330,7 +330,7 @@ export function AdminLayoutEditorPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/admin"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-brand-100 bg-white/85 text-brand-700 transition hover:bg-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[#4a2b18] bg-white shadow-[2px_2px_0_#4a2b18] text-brand-700 transition hover:bg-white"
             title="กลับแดชบอร์ด"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -340,7 +340,7 @@ export function AdminLayoutEditorPage() {
               <h1 className="text-lg font-bold text-brand-950 sm:text-xl">
                 {room.room_name}
               </h1>
-              <span className="rounded-lg bg-brand-100/70 px-2 py-0.5 font-mono text-xs font-bold text-slate-700">
+              <span className="rounded-lg bg-brand-100/70 px-2 py-0.5 font-mono text-xs font-bold text-[#5c3a22]">
                 {room.room_code}
               </span>
               {dirty && (
@@ -349,7 +349,7 @@ export function AdminLayoutEditorPage() {
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#8f6a4d]">
               ตัวแก้ไขผังโต๊ะและที่นั่ง (Layout Editor)
             </p>
           </div>
@@ -358,7 +358,7 @@ export function AdminLayoutEditorPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to={`/admin/rooms/${room.id}/bookings`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/70 bg-white/85 backdrop-blur-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-50/70 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl app-card px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70 sm:text-sm"
           >
             <Users className="h-4 w-4" />
             <span>จัดการผู้จอง</span>
@@ -370,7 +370,7 @@ export function AdminLayoutEditorPage() {
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition sm:text-sm ${
               previewMode
                 ? 'border-brand-300 bg-brand-50 text-brand-700'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-brand-50/70'
+                : 'border-[#4a2b18]/18 bg-white text-[#5c3a22] hover:bg-brand-50/70'
             }`}
           >
             {previewMode ? (
@@ -403,13 +403,13 @@ export function AdminLayoutEditorPage() {
       </div>
 
       {/* Add Table Controls + Legend */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[26px] border border-white/70 bg-white/85 backdrop-blur-xl p-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[26px] app-card p-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             disabled={previewMode}
             onClick={() => addTable('circle')}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-slate-800 transition hover:bg-brand-100/70 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#4a2b18]/18 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
           >
             <Circle className="h-4 w-4 text-brand-600" />
             <span>+ เพิ่มโต๊ะกลม</span>
@@ -418,7 +418,7 @@ export function AdminLayoutEditorPage() {
             type="button"
             disabled={previewMode}
             onClick={() => addTable('rectangle')}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-slate-800 transition hover:bg-brand-100/70 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#4a2b18]/18 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#4a2b18] transition hover:bg-brand-100/70 disabled:opacity-50"
           >
             <Square className="h-4 w-4 text-brand-600" />
             <span>+ เพิ่มโต๊ะสี่เหลี่ยม</span>
@@ -465,7 +465,7 @@ export function AdminLayoutEditorPage() {
           </h2>
 
           {!selectedTable ? (
-            <div className="mt-4 rounded-xl bg-brand-50/70 p-4 text-xs leading-relaxed text-slate-500">
+            <div className="mt-4 rounded-xl bg-brand-50/70 p-4 text-xs leading-relaxed text-[#8f6a4d]">
               คลิกเลือกโต๊ะบนผังเพื่อแก้ไขชื่อ รูปทรง จำนวนที่นั่ง การหมุน หรือลบโต๊ะ
             </div>
           ) : (
@@ -483,7 +483,7 @@ export function AdminLayoutEditorPage() {
               )}
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#5c3a22]">
                   ชื่อโต๊ะ (Table Name)
                 </label>
                 <input
@@ -496,12 +496,12 @@ export function AdminLayoutEditorPage() {
                       table_name: e.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                  className="w-full rounded-xl border-2 border-[#4a2b18] px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#5c3a22]">
                   รูปทรงโต๊ะ (Shape)
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -513,7 +513,7 @@ export function AdminLayoutEditorPage() {
                     className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-semibold transition ${
                       selectedTable.shape === 'circle'
                         ? 'border-brand-600 bg-brand-50 text-brand-700'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-brand-50/70'
+                        : 'border-[#4a2b18]/18 bg-white text-[#5c3a22] hover:bg-brand-50/70'
                     }`}
                   >
                     <Circle className="h-3.5 w-3.5" />
@@ -527,7 +527,7 @@ export function AdminLayoutEditorPage() {
                     className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-semibold transition ${
                       selectedTable.shape === 'rectangle'
                         ? 'border-brand-600 bg-brand-50 text-brand-700'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-brand-50/70'
+                        : 'border-[#4a2b18]/18 bg-white text-[#5c3a22] hover:bg-brand-50/70'
                     }`}
                   >
                     <Square className="h-3.5 w-3.5" />
@@ -537,7 +537,7 @@ export function AdminLayoutEditorPage() {
               </div>
 
               <div>
-                <div className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-700">
+                <div className="mb-1 flex items-center justify-between text-xs font-semibold text-[#5c3a22]">
                   <span>จำนวนที่นั่ง (Seats)</span>
                   <span className="font-mono text-brand-600">
                     {selectedTable.seat_count} ที่นั่ง
@@ -547,7 +547,7 @@ export function AdminLayoutEditorPage() {
                   <button
                     type="button"
                     onClick={() => handleSeatCountChange(selectedTable.seat_count - 1)}
-                    className="h-9 w-9 rounded-xl border border-slate-200 bg-brand-50/70 text-sm font-bold hover:bg-brand-100/70"
+                    className="h-9 w-9 rounded-xl border border-[#4a2b18]/18 bg-brand-50/70 text-sm font-bold hover:bg-brand-100/70"
                   >
                     -
                   </button>
@@ -559,12 +559,12 @@ export function AdminLayoutEditorPage() {
                     onChange={(e) =>
                       handleSeatCountChange(Number.parseInt(e.target.value, 10) || 1)
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-center text-sm font-semibold outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border-2 border-[#4a2b18] px-3 py-1.5 text-center text-sm font-semibold outline-none focus:border-brand-500"
                   />
                   <button
                     type="button"
                     onClick={() => handleSeatCountChange(selectedTable.seat_count + 1)}
-                    className="h-9 w-9 rounded-xl border border-slate-200 bg-brand-50/70 text-sm font-bold hover:bg-brand-100/70"
+                    className="h-9 w-9 rounded-xl border border-[#4a2b18]/18 bg-brand-50/70 text-sm font-bold hover:bg-brand-100/70"
                   >
                     +
                   </button>
@@ -572,9 +572,9 @@ export function AdminLayoutEditorPage() {
               </div>
 
               <div>
-                <div className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-700">
+                <div className="mb-1 flex items-center justify-between text-xs font-semibold text-[#5c3a22]">
                   <span>การหมุนโต๊ะ (Rotation)</span>
-                  <span className="font-mono text-slate-600">
+                  <span className="font-mono text-[#6f4a2c]">
                     {selectedTable.rotation}°
                   </span>
                 </div>
@@ -587,7 +587,7 @@ export function AdminLayoutEditorPage() {
                         rotation: (t.rotation - 15 + 360) % 360,
                       }))
                     }
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-brand-50/70 hover:bg-brand-100/70"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#4a2b18]/18 bg-brand-50/70 hover:bg-brand-100/70"
                     title="หมุนซ้าย 15°"
                   >
                     <RotateCcw className="h-4 w-4" />
@@ -614,7 +614,7 @@ export function AdminLayoutEditorPage() {
                         rotation: (t.rotation + 15) % 360,
                       }))
                     }
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-brand-50/70 hover:bg-brand-100/70"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#4a2b18]/18 bg-brand-50/70 hover:bg-brand-100/70"
                     title="หมุนขวา 15°"
                   >
                     <RotateCw className="h-4 w-4" />
@@ -624,7 +624,7 @@ export function AdminLayoutEditorPage() {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                  <label className="mb-1 block text-[11px] font-semibold text-[#6f4a2c]">
                     ตำแหน่ง X
                   </label>
                   <input
@@ -638,11 +638,11 @@ export function AdminLayoutEditorPage() {
                         position_x: Math.max(60, Number(e.target.value) || 60),
                       }))
                     }
-                    className="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border-2 border-[#4a2b18] px-2.5 py-1.5 text-xs outline-none focus:border-brand-500"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                  <label className="mb-1 block text-[11px] font-semibold text-[#6f4a2c]">
                     ตำแหน่ง Y
                   </label>
                   <input
@@ -656,12 +656,12 @@ export function AdminLayoutEditorPage() {
                         position_y: Math.max(60, Number(e.target.value) || 60),
                       }))
                     }
-                    className="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs outline-none focus:border-brand-500"
+                    className="w-full rounded-xl border-2 border-[#4a2b18] px-2.5 py-1.5 text-xs outline-none focus:border-brand-500"
                   />
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-3">
+              <div className="border-t border-[#4a2b18]/12 pt-3">
                 <button
                   type="button"
                   onClick={handleDeleteSelectedTable}

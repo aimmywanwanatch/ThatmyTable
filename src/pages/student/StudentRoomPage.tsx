@@ -376,7 +376,7 @@ export function StudentRoomPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-slate-500">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-[#8f6a4d]">
         <Loader2 className="h-7 w-7 animate-spin text-brand-600" />
         <p className="text-sm">กำลังตรวจสอบรหัสห้อง {roomCode}...</p>
       </div>
@@ -386,14 +386,14 @@ export function StudentRoomPage() {
   if (accessError || !room) {
     return (
       <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-10">
-        <div className="rounded-[32px] border border-white/70 bg-white/85 backdrop-blur-xl p-6 text-center shadow-sm sm:p-8">
+        <div className="rounded-[32px] app-card p-6 text-center sm:p-8">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[26px] bg-rose-50 text-rose-600">
             <ShieldAlert className="h-6 w-6" />
           </div>
-          <h1 className="text-lg font-bold text-slate-900">
+          <h1 className="text-lg font-bold text-[#4a2b18]">
             ไม่สามารถเข้าห้อง {roomCode} ได้
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-[#6f4a2c]">
             {accessError?.message}
           </p>
           {accessError?.opens_at && (
@@ -416,7 +416,7 @@ export function StudentRoomPage() {
                 setLoading(true)
                 fetchLayout()
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-brand-50/70"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#4a2b18]/18 px-4 py-2 text-xs font-semibold text-[#6f4a2c] hover:bg-brand-50/70"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>ลองตรวจสอบอีกครั้ง</span>
@@ -440,36 +440,36 @@ export function StudentRoomPage() {
             <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-[26px] bg-emerald-50 text-emerald-600">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <h1 className="text-xl font-bold text-slate-900">
+            <h1 className="text-xl font-bold text-[#4a2b18]">
               จองที่นั่งสำเร็จแล้ว! (Booking Confirmed)
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[#8f6a4d]">
               กรุณาบันทึกรหัสยกเลิกหรือลิงก์ด้านล่างไว้ หากต้องการยกเลิกภายหลัง
             </p>
           </div>
 
           <div className="space-y-3 rounded-[26px] bg-brand-50/70 p-4 text-sm">
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500">ห้อง (Room)</span>
-              <span className="font-semibold text-slate-900">
+              <span className="text-[#8f6a4d]">ห้อง (Room)</span>
+              <span className="font-semibold text-[#4a2b18]">
                 {confirmation.room_name} ({confirmation.room_code})
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500">โต๊ะ / ที่นั่ง</span>
+              <span className="text-[#8f6a4d]">โต๊ะ / ที่นั่ง</span>
               <span className="font-bold text-brand-700">
                 {confirmation.table_name} • ที่นั่ง {confirmation.seat_number}
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500">ชื่อผู้จอง</span>
-              <span className="font-semibold text-slate-900">
+              <span className="text-[#8f6a4d]">ชื่อผู้จอง</span>
+              <span className="font-semibold text-[#4a2b18]">
                 {confirmation.student_name}
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500">เวลาที่จอง</span>
-              <span className="text-slate-700">
+              <span className="text-[#8f6a4d]">เวลาที่จอง</span>
+              <span className="text-[#5c3a22]">
                 {formatThaiDateTime(confirmation.created_at)}
               </span>
             </div>
@@ -486,7 +486,7 @@ export function StudentRoomPage() {
               </p>
 
               <div className="mt-2.5 flex items-center gap-2">
-                <code className="flex-1 overflow-x-auto rounded-xl border border-amber-200 bg-white px-3 py-2 font-mono text-xs font-semibold text-slate-800">
+                <code className="flex-1 overflow-x-auto rounded-xl border border-amber-200 bg-white px-3 py-2 font-mono text-xs font-semibold text-[#4a2b18]">
                   {confirmation.cancellation_token}
                 </code>
                 <button
@@ -541,12 +541,12 @@ export function StudentRoomPage() {
             </div>
           )}
 
-          <div className="mt-6 space-y-3 border-t border-slate-100 pt-5">
+          <div className="mt-6 space-y-3 border-t border-[#4a2b18]/12 pt-5">
             {!confirmCancelStep ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Link
                   to="/"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6f4a2c] hover:text-[#4a2b18]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>กลับหน้าแรก</span>
@@ -582,7 +582,7 @@ export function StudentRoomPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmCancelStep(false)}
-                    className="rounded-xl border border-white/70 bg-white/85 backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-50/70"
+                    className="rounded-xl app-card px-3.5 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70"
                   >
                     เก็บการจองไว้
                   </button>
@@ -602,7 +602,7 @@ export function StudentRoomPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-brand-100 bg-white/85 text-brand-700 transition hover:bg-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[#4a2b18] bg-white shadow-[2px_2px_0_#4a2b18] text-brand-700 transition hover:bg-white"
             title="เปลี่ยนห้อง"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -612,7 +612,7 @@ export function StudentRoomPage() {
               <h1 className="text-lg font-bold text-brand-950 sm:text-xl">
                 {room.room_name}
               </h1>
-              <span className="rounded-lg bg-brand-100/70 px-2 py-0.5 font-mono text-xs font-bold text-slate-700">
+              <span className="rounded-lg bg-brand-100/70 px-2 py-0.5 font-mono text-xs font-bold text-[#5c3a22]">
                 {room.room_code}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
@@ -621,7 +621,7 @@ export function StudentRoomPage() {
               </span>
             </div>
             {room.closes_at && (
-              <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
+              <p className="mt-0.5 flex items-center gap-1 text-xs text-[#8f6a4d]">
                 <Clock className="h-3.5 w-3.5" />
                 <span>ปิดรับจองอัตโนมัติ: {formatThaiDateTime(room.closes_at)}</span>
               </p>
@@ -632,7 +632,7 @@ export function StudentRoomPage() {
         <button
           type="button"
           onClick={fetchLayout}
-          className="inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-white/85 px-3.5 py-2 text-xs font-semibold text-brand-700 transition hover:bg-white"
+          className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#4a2b18] bg-white shadow-[2px_2px_0_#4a2b18] px-3.5 py-2 text-xs font-semibold text-brand-700 transition hover:bg-white"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           <span>อัปเดตสถานะ</span>
@@ -640,7 +640,7 @@ export function StudentRoomPage() {
       </div>
 
       {/* Legend */}
-      <div className="mb-4 rounded-[22px] border border-white/60 bg-white/50 p-3 backdrop-blur-md">
+      <div className="mb-4 rounded-[22px] app-card p-3">
         <SeatStatusLegend showSelected />
       </div>
 
@@ -689,7 +689,7 @@ export function StudentRoomPage() {
               <div>
                 <label
                   htmlFor="student-name-input"
-                  className="mb-1.5 block text-xs font-semibold text-slate-700"
+                  className="mb-1.5 block text-xs font-semibold text-[#5c3a22]"
                 >
                   ชื่อ-นามสกุลผู้จอง (Your Name) *
                 </label>
@@ -703,7 +703,7 @@ export function StudentRoomPage() {
                   placeholder="กรอกชื่อ-นามสกุลของคุณ"
                   className="soft-input w-full px-3.5 py-2.5 text-sm"
                 />
-                <p className="mt-1.5 text-[11px] text-slate-500">
+                <p className="mt-1.5 text-[11px] text-[#8f6a4d]">
                   จำกัด 1 ชื่อต่อ 1 ที่นั่งในห้องนี้ และชื่อของคุณจะไม่แสดงให้ผู้เรียนคนอื่นเห็น
                 </p>
               </div>
@@ -711,7 +711,7 @@ export function StudentRoomPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[20px] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_30px_-20px_rgba(98,54,189,0.95)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+                className="brand-gradient flex w-full items-center justify-center gap-2 rounded-[20px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

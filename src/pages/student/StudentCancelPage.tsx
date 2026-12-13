@@ -121,7 +121,7 @@ export function StudentCancelPage() {
         <div className="mb-5">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6f4a2c] hover:text-[#4a2b18]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>กลับหน้าหลัก</span>
@@ -129,14 +129,14 @@ export function StudentCancelPage() {
           <h1 className="mt-3 text-xl font-bold text-brand-950">
             ตรวจสอบ / ยกเลิกการจองที่นั่ง
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#8f6a4d]">
             กรอกรหัสยกเลิกการจอง (Cancellation Token) ที่ได้รับหลังยืนยันการจอง
           </p>
         </div>
 
         <form onSubmit={handleLookup} className="space-y-3">
           <div className="relative">
-            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a70]" />
             <input
               type="text"
               required
@@ -149,7 +149,7 @@ export function StudentCancelPage() {
           <button
             type="submit"
             disabled={loading}
-            className="brand-gradient flex w-full items-center justify-center gap-1.5 rounded-[18px] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_30px_-20px_rgba(98,54,189,0.95)] transition hover:brightness-110 disabled:opacity-60"
+            className="brand-gradient flex w-full items-center justify-center gap-1.5 rounded-[18px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110 disabled:opacity-60"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -174,41 +174,41 @@ export function StudentCancelPage() {
         )}
 
         {booking && (
-          <div className="mt-6 space-y-4 border-t border-slate-100 pt-5">
+          <div className="mt-6 space-y-4 border-t border-[#4a2b18]/12 pt-5">
             <div className="space-y-2.5 rounded-[26px] bg-brand-50/70 p-4 text-sm">
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">ห้อง</span>
-                <span className="font-semibold text-slate-900">
+                <span className="text-[#8f6a4d]">ห้อง</span>
+                <span className="font-semibold text-[#4a2b18]">
                   {booking.room_name} ({booking.room_code})
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">โต๊ะ / ที่นั่ง</span>
+                <span className="text-[#8f6a4d]">โต๊ะ / ที่นั่ง</span>
                 <span className="font-bold text-brand-700">
                   {booking.table_name} • ที่นั่ง {booking.seat_number}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">ผู้จอง</span>
-                <span className="font-semibold text-slate-900">
+                <span className="text-[#8f6a4d]">ผู้จอง</span>
+                <span className="font-semibold text-[#4a2b18]">
                   {booking.student_name}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">สถานะ</span>
+                <span className="text-[#8f6a4d]">สถานะ</span>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                     booking.status === 'active'
                       ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-slate-200 text-slate-700'
+                      : 'bg-slate-200 text-[#5c3a22]'
                   }`}
                 >
                   {booking.status === 'active' ? 'จองสำเร็จ (Active)' : 'ยกเลิกแล้ว'}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">เวลาจอง</span>
-                <span className="text-slate-700">
+                <span className="text-[#8f6a4d]">เวลาจอง</span>
+                <span className="text-[#5c3a22]">
                   {formatThaiDateTime(booking.created_at)}
                 </span>
               </div>
@@ -242,7 +242,7 @@ export function StudentCancelPage() {
                     <button
                       type="button"
                       onClick={() => setConfirmStep(false)}
-                      className="rounded-xl border border-white/70 bg-white/85 backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-50/70"
+                      className="rounded-xl app-card px-3.5 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70"
                     >
                       ยกเลิกคำสั่ง
                     </button>
@@ -252,7 +252,7 @@ export function StudentCancelPage() {
             ) : (
               <Link
                 to={`/room/${encodeURIComponent(booking.room_code)}`}
-                className="brand-gradient flex w-full items-center justify-center gap-1.5 rounded-[18px] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_30px_-20px_rgba(98,54,189,0.95)] transition hover:brightness-110"
+                className="brand-gradient flex w-full items-center justify-center gap-1.5 rounded-[18px] px-4 py-3 text-sm font-semibold text-[#3f2410] transition hover:brightness-110"
               >
                 <span>กลับไปยังห้อง {booking.room_code}</span>
               </Link>

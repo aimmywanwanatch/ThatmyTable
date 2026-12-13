@@ -176,7 +176,7 @@ export function AdminBookingsPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-slate-500">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-[#8f6a4d]">
         <Loader2 className="h-7 w-7 animate-spin text-brand-600" />
         <p className="text-sm">กำลังโหลดรายการจอง...</p>
       </div>
@@ -207,7 +207,7 @@ export function AdminBookingsPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/admin"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-brand-100 bg-white/85 text-brand-700 transition hover:bg-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[#4a2b18] bg-white shadow-[2px_2px_0_#4a2b18] text-brand-700 transition hover:bg-white"
             title="กลับแดชบอร์ด"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -215,7 +215,7 @@ export function AdminBookingsPage() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-xl font-bold text-brand-950">{room.room_name}</h1>
-              <span className="rounded-lg bg-brand-100/70 px-2 py-0.5 font-mono text-xs font-bold text-slate-700">
+              <span className="rounded-lg bg-brand-100/70 px-2 py-0.5 font-mono text-xs font-bold text-[#5c3a22]">
                 {room.room_code}
               </span>
               <span
@@ -224,7 +224,7 @@ export function AdminBookingsPage() {
                 {badge.th}
               </span>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#8f6a4d]">
               จัดการรายชื่อผู้จอง (Admin Booking Management)
             </p>
           </div>
@@ -234,7 +234,7 @@ export function AdminBookingsPage() {
           <button
             type="button"
             onClick={() => void loadData(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/70 bg-white/85 backdrop-blur-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-50/70 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl app-card px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-50/70 sm:text-sm"
           >
             <RefreshCw className="h-4 w-4" />
             <span>รีเฟรช</span>
@@ -251,16 +251,16 @@ export function AdminBookingsPage() {
 
       {/* Capacity summary cards */}
       <div className="mb-5 grid grid-cols-3 gap-3 sm:gap-4">
-        <div className="rounded-[26px] border border-white/70 bg-white/85 backdrop-blur-xl p-4">
-          <div className="text-xs text-slate-500">ที่นั่งที่เปิดใช้งาน</div>
-          <div className="mt-1 text-2xl font-bold text-slate-900">{enabledSeatsCount}</div>
+        <div className="rounded-[26px] app-card p-4">
+          <div className="text-xs text-[#8f6a4d]">ที่นั่งที่เปิดใช้งาน</div>
+          <div className="mt-1 text-2xl font-bold text-[#4a2b18]">{enabledSeatsCount}</div>
         </div>
-        <div className="brand-gradient rounded-[26px] p-4 text-white shadow-[0_22px_40px_-26px_rgba(98,54,189,0.95)]">
+        <div className="brand-gradient rounded-[26px] p-4 text-[#3f2410]">
           <div className="text-xs text-white/75">จองแล้ว (Active)</div>
           <div className="mt-1 text-2xl font-bold">{activeCount}</div>
         </div>
-        <div className="rounded-[26px] border border-white/70 bg-white/85 backdrop-blur-xl p-4">
-          <div className="text-xs text-slate-500">คงเหลือว่าง</div>
+        <div className="rounded-[26px] app-card p-4">
+          <div className="text-xs text-[#8f6a4d]">คงเหลือว่าง</div>
           <div className="mt-1 text-2xl font-bold text-emerald-600">{remaining}</div>
         </div>
       </div>
@@ -272,9 +272,9 @@ export function AdminBookingsPage() {
       )}
 
       {/* Search & filter */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[26px] border border-white/70 bg-white/85 backdrop-blur-xl p-3.5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[26px] app-card p-3.5">
         <div className="relative min-w-[220px] flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a98a70]" />
           <input
             type="text"
             value={search}
@@ -292,8 +292,8 @@ export function AdminBookingsPage() {
               onClick={() => setStatusFilter(f)}
               className={`rounded-lg px-3 py-1.5 transition ${
                 statusFilter === f
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#4a2b18] shadow-xs'
+                  : 'text-[#6f4a2c] hover:text-[#4a2b18]'
               }`}
             >
               {f === 'active'
@@ -307,15 +307,15 @@ export function AdminBookingsPage() {
       </div>
 
       {/* Bookings Table */}
-      <div className="overflow-hidden rounded-[26px] border border-white/70 bg-white/85 backdrop-blur-xl shadow-xs">
+      <div className="overflow-hidden rounded-[26px] app-card">
         {filtered.length === 0 ? (
-          <div className="p-10 text-center text-sm text-slate-500">
+          <div className="p-10 text-center text-sm text-[#8f6a4d]">
             ไม่พบรายการจองที่ตรงกับเงื่อนไข
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
-              <thead className="border-b border-slate-200 bg-brand-50/70 text-xs font-semibold text-slate-600">
+              <thead className="border-b border-[#4a2b18]/18 bg-brand-50/70 text-xs font-semibold text-[#6f4a2c]">
                 <tr>
                   <th className="px-4 py-3">ชื่อผู้จอง (Student Name)</th>
                   <th className="px-4 py-3">โต๊ะ / ที่นั่ง</th>
@@ -324,13 +324,13 @@ export function AdminBookingsPage() {
                   <th className="px-4 py-3 text-right">จัดการ</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#4a2b18]/12">
                 {filtered.map((b) => (
                   <tr key={b.id} className="hover:bg-brand-50/70">
-                    <td className="px-4 py-3 font-medium text-slate-900">
+                    <td className="px-4 py-3 font-medium text-[#4a2b18]">
                       {b.student_name}
                     </td>
-                    <td className="px-4 py-3 text-slate-700">
+                    <td className="px-4 py-3 text-[#5c3a22]">
                       <span className="font-semibold">{b.table_name}</span> • ที่นั่ง{' '}
                       <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-brand-50 px-1.5 text-xs font-bold text-brand-700">
                         {b.seat_number}
@@ -343,18 +343,18 @@ export function AdminBookingsPage() {
                         </span>
                       ) : (
                         <div className="space-y-0.5">
-                          <span className="inline-flex rounded-full border border-slate-200 bg-brand-100/70 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
+                          <span className="inline-flex rounded-full border border-[#4a2b18]/18 bg-brand-100/70 px-2.5 py-0.5 text-xs font-semibold text-[#6f4a2c]">
                             ยกเลิกแล้ว ({b.cancelled_by === 'admin' ? 'Admin' : 'ผู้เรียน'})
                           </span>
                           {b.cancelled_at && (
-                            <div className="text-[11px] text-slate-400">
+                            <div className="text-[11px] text-[#a98a70]">
                               {formatThaiDateTime(b.cancelled_at)}
                             </div>
                           )}
                         </div>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-500">
+                    <td className="px-4 py-3 text-xs text-[#8f6a4d]">
                       {formatThaiDateTime(b.created_at)}
                     </td>
                     <td className="px-4 py-3 text-right">

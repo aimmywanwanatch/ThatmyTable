@@ -274,7 +274,7 @@ export function AdminDashboardPage() {
           <button
             type="button"
             onClick={() => void loadRooms(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/70 bg-white/85 backdrop-blur-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-brand-50/70"
+            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#4a2b18] bg-white px-3.5 py-2.5 text-sm font-bold text-[#4a2b18] shadow-[3px_3px_0_#4a2b18] transition hover:bg-brand-50 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             <span>รีเฟรช</span>
@@ -297,17 +297,17 @@ export function AdminDashboardPage() {
       )}
 
       {loading ? (
-        <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 text-slate-500">
+        <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 text-[#8f6a4d]">
           <Loader2 className="h-7 w-7 animate-spin text-brand-600" />
           <p className="text-sm">กำลังโหลดรายการห้อง...</p>
         </div>
       ) : rooms.length === 0 ? (
-        <div className="rounded-[26px] border border-dashed border-slate-300 bg-white p-10 text-center">
-          <LayoutGrid className="mx-auto h-10 w-10 text-slate-400" />
-          <h2 className="mt-3 text-lg font-semibold text-slate-900">
+        <div className="rounded-[26px] border border-dashed border-[#4a2b18] bg-white p-10 text-center">
+          <LayoutGrid className="mx-auto h-10 w-10 text-[#a98a70]" />
+          <h2 className="mt-3 text-lg font-semibold text-[#4a2b18]">
             ยังไม่มีห้องจองที่นั่ง
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#8f6a4d]">
             เริ่มต้นด้วยการสร้างห้องแรกของคุณ แล้วออกแบบผังโต๊ะและที่นั่งได้ทันที
           </p>
           <button
@@ -334,7 +334,7 @@ export function AdminDashboardPage() {
             return (
               <div
                 key={room.id}
-                className="flex flex-col justify-between rounded-[26px] border border-white/70 bg-white/85 p-5 shadow-[0_20px_45px_-34px_rgba(69,42,124,0.6)] backdrop-blur-xl transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_30px_55px_-32px_rgba(69,42,124,0.6)]"
+                className="app-card flex flex-col justify-between p-5 transition duration-150 hover:-translate-y-1"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
@@ -343,7 +343,7 @@ export function AdminDashboardPage() {
                         {room.room_name}
                       </h2>
                       <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center rounded-lg bg-brand-100/70 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-slate-800">
+                        <span className="inline-flex items-center rounded-lg bg-brand-100/70 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-[#4a2b18]">
                           {room.room_code}
                         </span>
                         <button
@@ -377,19 +377,19 @@ export function AdminDashboardPage() {
                   {/* Capacity summary */}
                   <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-brand-50/70 p-3 text-center">
                     <div>
-                      <div className="text-[11px] text-slate-500">ความจุที่นั่ง</div>
-                      <div className="text-base font-bold text-slate-900">
+                      <div className="text-[11px] text-[#8f6a4d]">ความจุที่นั่ง</div>
+                      <div className="text-base font-bold text-[#4a2b18]">
                         {stats.enabledSeats}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11px] text-slate-500">จองแล้ว</div>
+                      <div className="text-[11px] text-[#8f6a4d]">จองแล้ว</div>
                       <div className="text-base font-bold text-brand-600">
                         {stats.activeBookings}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11px] text-slate-500">คงเหลือ</div>
+                      <div className="text-[11px] text-[#8f6a4d]">คงเหลือ</div>
                       <div className="text-base font-bold text-emerald-600">
                         {remaining}
                       </div>
@@ -398,8 +398,8 @@ export function AdminDashboardPage() {
 
                   {/* Schedule details */}
                   {(room.opens_at || room.closes_at) && (
-                    <div className="mt-3 space-y-1 rounded-xl border border-slate-100 bg-brand-50/70 px-3 py-2 text-xs text-slate-600">
-                      <div className="flex items-center gap-1.5 font-medium text-slate-700">
+                    <div className="mt-3 space-y-1 rounded-xl border border-[#4a2b18]/12 bg-brand-50/70 px-3 py-2 text-xs text-[#6f4a2c]">
+                      <div className="flex items-center gap-1.5 font-medium text-[#5c3a22]">
                         <CalendarClock className="h-3.5 w-3.5 text-brand-500" />
                         <span>กำหนดเวลาอัตโนมัติ</span>
                       </div>
@@ -414,7 +414,7 @@ export function AdminDashboardPage() {
                 </div>
 
                 {/* Room Actions */}
-                <div className="mt-5 space-y-2 border-t border-slate-100 pt-4">
+                <div className="mt-5 space-y-2 border-t border-[#4a2b18]/12 pt-4">
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       to={`/admin/rooms/${room.id}/layout`}
@@ -425,7 +425,7 @@ export function AdminDashboardPage() {
                     </Link>
                     <Link
                       to={`/admin/rooms/${room.id}/bookings`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-100/70 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-200"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-100/70 px-3 py-2 text-xs font-semibold text-[#5c3a22] transition hover:bg-slate-200"
                     >
                       <Users className="h-3.5 w-3.5" />
                       <span>รายชื่อผู้จอง</span>
@@ -457,7 +457,7 @@ export function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(room)}
-                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-brand-100/70"
+                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#6f4a2c] hover:bg-brand-100/70"
                         title="ตั้งค่าห้องและเวลาเปิด-ปิด"
                       >
                         <Settings2 className="h-3.5 w-3.5" />
@@ -482,16 +482,16 @@ export function AdminDashboardPage() {
 
       {/* Create / Edit Room Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b1608]/45 p-4 backdrop-blur-xs">
           <div className="app-panel w-full max-w-lg p-6">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-[#4a2b18]">
                 {form.id ? 'ตั้งค่าห้อง (Edit Room)' : 'สร้างห้องใหม่ (Create Room)'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-brand-100/70 hover:text-slate-600"
+                className="rounded-lg p-1.5 text-[#a98a70] hover:bg-brand-100/70 hover:text-[#6f4a2c]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -505,7 +505,7 @@ export function AdminDashboardPage() {
 
             <form onSubmit={handleSaveRoom} className="space-y-4">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#5c3a22]">
                   ชื่อห้อง / กิจกรรม (Room Name) *
                 </label>
                 <input
@@ -515,12 +515,12 @@ export function AdminDashboardPage() {
                   value={form.room_name}
                   onChange={(e) => setForm({ ...form, room_name: e.target.value })}
                   placeholder="เช่น ห้องเรียน CS101 หรือ งานปฐมนิเทศ"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                  className="w-full rounded-[14px] border-2 border-[#4a2b18] px-3 py-2 text-sm outline-none focus:border-brand-500"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#5c3a22]">
                   รหัสห้อง (Room Code) *
                 </label>
                 <div className="flex gap-2">
@@ -535,12 +535,12 @@ export function AdminDashboardPage() {
                         room_code: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ''),
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm font-bold tracking-wider uppercase outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                    className="w-full rounded-xl border-2 border-[#4a2b18] px-3 py-2 font-mono text-sm font-bold tracking-wider uppercase outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                   />
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, room_code: generateRoomCode(6) })}
-                    className="shrink-0 rounded-xl border border-slate-200 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-100/70"
+                    className="shrink-0 rounded-xl border border-[#4a2b18]/18 bg-brand-50/70 px-3 py-2 text-xs font-semibold text-[#5c3a22] hover:bg-brand-100/70"
                   >
                     สุ่มใหม่
                   </button>
@@ -548,13 +548,13 @@ export function AdminDashboardPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#5c3a22]">
                   สถานะการจอง (Booking Status)
                 </label>
                 <select
                   value={form.status}
                   onChange={(e) => setForm({ ...form, status: e.target.value as RoomStatus })}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                  className="w-full rounded-xl border-2 border-[#4a2b18] bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                 >
                   <option value="draft">แบบร่าง (Draft — ยังไม่เปิดให้เข้า)</option>
                   <option value="open">เปิดจอง (Open)</option>
@@ -564,25 +564,25 @@ export function AdminDashboardPage() {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-[#5c3a22]">
                     เวลาเปิดอัตโนมัติ (ไม่บังคับ)
                   </label>
                   <input
                     type="datetime-local"
                     value={form.opens_at}
                     onChange={(e) => setForm({ ...form, opens_at: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                    className="w-full rounded-xl border-2 border-[#4a2b18] px-3 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-[#5c3a22]">
                     เวลาปิดอัตโนมัติ (ไม่บังคับ)
                   </label>
                   <input
                     type="datetime-local"
                     value={form.closes_at}
                     onChange={(e) => setForm({ ...form, closes_at: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                    className="w-full rounded-xl border-2 border-[#4a2b18] px-3 py-2 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
               </div>
@@ -591,7 +591,7 @@ export function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50/70"
+                  className="rounded-xl border border-[#4a2b18]/18 px-4 py-2 text-sm font-medium text-[#5c3a22] hover:bg-brand-50/70"
                 >
                   ยกเลิก
                 </button>
